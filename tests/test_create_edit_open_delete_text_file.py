@@ -5,8 +5,9 @@ is timed and its result checked on the server (common/text_file_crud.py).
 
 Each loop's file is saved in RSTUDIO_WORKING_DIR/interactive_crud (created
 if missing) as text_file_<run start>_<loop>.txt, so files never collide. The
-Files pane is kept open on interactive_crud for the whole run, so each file
-shows there as it is created and goes when it is deleted. A
+Files pane is kept open on interactive_crud, which is also the session's
+working directory, for the whole run, so each file shows there as it is
+created and goes when it is deleted. A
 failed loop is recorded, its file deleted, and the next loop starts after
 the wait; TEXT_FILE_LOOP_MAX_FAILURES_IN_A_ROW failed loops in a row end the
 run early. The session, SESSION_INTERACTIVE_CRUD, is force-quit at the end
@@ -84,7 +85,7 @@ def _run_loops(page):
             quit_sessions_named(page, home_url, [SESSION_NAME])
             launch = launch_session(page, home_url, session_name=SESSION_NAME)
             session_name = launch.session_name
-            # the Files pane stays open on interactive_crud for the whole run
+            # working directory and Files pane: interactive_crud, for the whole run
             prepare_session(page, session_name, folder=INTERACTIVE_CRUD_FOLDER, show_folder=True)
             save_screenshot(page, "session_ready_%s.png" % session_name)
         print("\n[rstudio-local] session %s launched in %.2fs; looping for %.0fs, %.0fs wait after each delete"

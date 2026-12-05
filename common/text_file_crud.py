@@ -48,7 +48,8 @@ def prepare_session(page, session_name, working_dir=None, folder=None, show_fold
     The Files pane goes to `working_dir` - the Save File dialog opens in the
     Files pane's folder and double-clicks `folder` - or, with show_folder,
     into `folder` itself, kept open so the files show there as they are
-    created and deleted (then run the loops with in_shown_folder=True)."""
+    created and deleted, and `folder` also becomes the working directory
+    (then run the loops with in_shown_folder=True)."""
     working_dir = working_dir or WORKING_DIR
     save_dir = text_file_folder(working_dir, folder)
     wait_for_console_ready(page)
@@ -56,6 +57,8 @@ def prepare_session(page, session_name, working_dir=None, folder=None, show_fold
     set_session_working_directory(page, working_dir)
     run_console_command(page, "dir.create(%s, showWarnings = FALSE)" % r_string(save_dir),
                         timeout_ms=STEP_TIMEOUT_MS)
+    if show_folder:
+        set_session_working_directory(page, save_dir)  # once it exists
     run_console_command(page, "if (exists('.rs.api.filesPaneNavigate')) .rs.api.filesPaneNavigate(%s)"
                         % r_string(save_dir if show_folder else working_dir), timeout_ms=STEP_TIMEOUT_MS)
 
