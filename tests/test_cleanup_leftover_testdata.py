@@ -8,8 +8,8 @@ searched (list.files) for names the tests use:
     folders, whose output is kept - AUTO_API_SESSION_, with or without
     a B<n>_/N<n>_ browser/node prefix) and the scripts' pmx_sim_output*
     folders
-  - in <RSTUDIO_WORKING_DIR>/auto_test: the text file tests' text_file_*.txt
-    and Text_<N> files
+  - in <RSTUDIO_WORKING_DIR>/auto_test and .../interactive_crud: the text
+    file tests' text_file_*.txt and Text_<N> files
 The matches are ticked in the Files pane, deleted with Delete > Yes, and
 checked to be gone on the server. The session is then force-quit; if nothing
 was left over, it is quit normally. Passes when there is nothing to delete.
@@ -36,7 +36,7 @@ from common.launch_already_created_sessions import API_SESSION_NAME_PREFIX
 from common.perf_report import allure_step
 from common.rstudio_console_commands import wait_for_console_ready
 from common.rstudio_session_helper import goto_session_list, load_all_session_rows, quit_session, session_row_ids_by_name
-from common.rstudio_text_operations import TEXT_FILE_SAVE_FOLDER
+from common.rstudio_text_operations import INTERACTIVE_CRUD_FOLDER, TEXT_FILE_SAVE_FOLDER
 from common.session_actions import WORKING_DIR, launch_session_with_retries, login_and_plan_session_names
 from common.session_cleanup import cleanup_multiple_sessions
 from common.session_naming_logic import CLEANUP_SESSION_PREFIX, SESSION_FOLDER_NAME_PREFIXES
@@ -67,7 +67,8 @@ def _cleanup_targets():
     patterns = ONLY_PATTERNS or OUTPUT_PATTERNS
     targets = [(folder, "|".join("(%s)" % p for p in patterns)) for folder in OUTPUT_FOLDERS]
     if WORKING_DIR and not ONLY_PATTERNS:
-        targets.append((posixpath.join(WORKING_DIR, TEXT_FILE_SAVE_FOLDER), TEXT_FILE_PATTERN))
+        targets += [(posixpath.join(WORKING_DIR, folder), TEXT_FILE_PATTERN)
+                    for folder in (TEXT_FILE_SAVE_FOLDER, INTERACTIVE_CRUD_FOLDER)]
     return targets
 
 

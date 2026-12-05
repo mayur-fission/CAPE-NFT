@@ -17,6 +17,9 @@ _AUTO_TEXT_FILE_RE = re.compile(re.escape(AUTO_TEXT_FILE_PREFIX) + r"(\d+)")
 
 DEFAULT_TEXT_FILE_CONTENT = "This is text entered by playwright"
 TEXT_FILE_SAVE_FOLDER = "auto_test"
+# test_create_edit_open_delete_text_file's own folder, kept open in the Files
+# pane while it runs (the concurrent text file tests keep auto_test)
+INTERACTIVE_CRUD_FOLDER = "interactive_crud"
 
 _ACE_TEXT_INPUT_SELECTOR = ".ace_text-input"
 

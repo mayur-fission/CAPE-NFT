@@ -35,36 +35,40 @@ MAX_FAILURES_IN_A_ROW = int(env("TEXT_FILE_LOOP_MAX_FAILURES_IN_A_ROW", "3"))
 STEPS = ("create", "open", "edit", "delete")
 
 
-def text_file_folder(working_dir=None):
-    """<working dir>/auto_test, where the Save File dialog saves the files."""
-    return posixpath.join(working_dir or WORKING_DIR, TEXT_FILE_SAVE_FOLDER)
+def text_file_folder(working_dir=None, folder=None):
+    """<working dir>/<folder> (default auto_test), where the Save File
+    dialog saves the files."""
+    return posixpath.join(working_dir or WORKING_DIR, folder or TEXT_FILE_SAVE_FOLDER)
 
 
-def prepare_session(page, session_name, working_dir=None):
+def prepare_session(page, session_name, working_dir=None, folder=None, show_folder=False):
     """Get a freshly launched session ready for the loops: console ready, no
     files open, working directory at `working_dir` (default
-    RSTUDIO_WORKING_DIR), its auto_test folder created there and the Files
-    pane kept open on auto_test, so the files show there as they are created
-    and deleted. The Save File dialog opens in the Files pane's folder, so
-    it saves straight into auto_test (create_text_file(open_folder=False))."""
+    RSTUDIO_WORKING_DIR) and its `folder` (default auto_test) created there.
+    The Files pane goes to `working_dir` - the Save File dialog opens in the
+    Files pane's folder and double-clicks `folder` - or, with show_folder,
+    into `folder` itself, kept open so the files show there as they are
+    created and deleted (then run the loops with in_shown_folder=True)."""
     working_dir = working_dir or WORKING_DIR
+    save_dir = text_file_folder(working_dir, folder)
     wait_for_console_ready(page)
     close_all_editor_files(page, session_name)
     set_session_working_directory(page, working_dir)
-    run_console_command(page, "dir.create(%s, showWarnings = FALSE)" % r_string(text_file_folder(working_dir)),
+    run_console_command(page, "dir.create(%s, showWarnings = FALSE)" % r_string(save_dir),
                         timeout_ms=STEP_TIMEOUT_MS)
     run_console_command(page, "if (exists('.rs.api.filesPaneNavigate')) .rs.api.filesPaneNavigate(%s)"
-                        % r_string(text_file_folder(working_dir)), timeout_ms=STEP_TIMEOUT_MS)
+                        % r_string(save_dir if show_folder else working_dir), timeout_ms=STEP_TIMEOUT_MS)
 
 
-def _steps(page, session_name, path, snap):
+def _steps(page, session_name, path, snap, in_shown_folder):
     """(step, fn) for one loop; each fn checks its result and returns the
     step's seconds. snap(step) is called once the step's result shows (before
     the tab is closed) - for its screenshot."""
     def create():
-        # the Files pane is on auto_test (prepare_session()), so the dialog already is
-        created = create_text_file(page, content=CREATE_CONTENT, file_name=posixpath.basename(path),
-                                   timeout_ms=STEP_TIMEOUT_MS, open_folder=False)
+        # in_shown_folder: the Files pane - so the Save File dialog - is already in the file's folder
+        created = create_text_file(page, content=CREATE_CONTENT, folder=posixpath.basename(posixpath.dirname(path)),
+                                   file_name=posixpath.basename(path), timeout_ms=STEP_TIMEOUT_MS,
+                                   open_folder=not in_shown_folder)
         on_disk = read_text_file(page, path)
         assert on_disk is not None, "%s was not created (saved in %s?)" % (path, created.folder)
         assert on_disk.strip() == CREATE_CONTENT, "%s has %r, expected %r" % (path, on_disk, CREATE_CONTENT)
@@ -95,7 +99,8 @@ def _steps(page, session_name, path, snap):
     return zip(STEPS, (create, open_, edit, delete))
 
 
-def run_file_loop(page, session_name, path, loop, step_screenshots=False, failure_screenshot=False):
+def run_file_loop(page, session_name, path, loop, step_screenshots=False, failure_screenshot=False,
+                  in_shown_folder=False):
     """One loop on the file `path`. Returns (records, error): a run record
     per step done (the failed one with its status, ended None) and the
     "<step> failed: <reason>" that stopped the loop, else None. After a
@@ -103,13 +108,15 @@ def run_file_loop(page, session_name, path, loop, step_screenshots=False, failur
     clean. step_screenshots: screenshot each step's result as
     loop<N>_<step>_<session>.png; failure_screenshot: screenshot a failed
     step as loop<N>_<step>_failed_<session>.png. Both are taken after the
-    step's timing, so they never add to it."""
+    step's timing, so they never add to it. in_shown_folder: the Files pane
+    is open on the file's folder (prepare_session(show_folder=True)), so the
+    file is saved there without opening the folder in the dialog."""
     def snap(step):
         if step_screenshots:
             save_screenshot(page, "loop%d_%s_%s.png" % (loop, step, session_name), always=True)
 
     records = []
-    for step, fn in _steps(page, session_name, path, snap):
+    for step, fn in _steps(page, session_name, path, snap, in_shown_folder):
         record = {"session_name": session_name, "script": step, "loop": loop, "started": time.time(),
                   "ended": None, "status": "not run"}
         records.append(record)
