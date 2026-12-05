@@ -7,8 +7,13 @@ Each loop's file is saved in RSTUDIO_WORKING_DIR/auto_test (created if
 missing) as text_file_<run start>_<loop>.txt, so files never collide. A
 failed loop is recorded, its file deleted, and the next loop starts after
 the wait; TEXT_FILE_LOOP_MAX_FAILURES_IN_A_ROW failed loops in a row end the
-run early. The session is force-quit at the end. test_concurrent_file_crud
+run early. The session, SESSION_INTERACTIVE_CRUD, is force-quit at the end
+(a leftover one from an earlier run is quit first). test_concurrent_file_crud
 runs the same loop in many sessions at once.
+
+With --headed, every screenshot is of the whole screen (browser address bar
+and taskbar date and time included; common/evidence.py): the session once
+ready, each step of the first loop, and any failed step.
 
     pytest tests/test_create_edit_open_delete_text_file.py -v -m rstudio_local
 """
@@ -19,9 +24,11 @@ from datetime import datetime
 
 import pytest
 
+from common.evidence import full_screen_screenshots, save_screenshot
 from common.perf_report import allure_step, write_csv_report
 from common.session_actions import WORKING_DIR, launch_session, login_and_snapshot
-from common.session_cleanup import cleanup_and_verify_sessions
+from common.session_cleanup import cleanup_and_verify_sessions, quit_sessions_named
+from common.session_naming_logic import INTERACTIVE_CRUD_SESSION_NAME
 from common.text_file_crud import (
     LOOP_DURATION_S,
     LOOP_WAIT_S,
@@ -37,21 +44,28 @@ from config.config import evidence_dir
 pytestmark = pytest.mark.rstudio_local
 
 RUN_STAMP = time.strftime("%Y%m%d-%H%M%S")
+SESSION_NAME = INTERACTIVE_CRUD_SESSION_NAME
 
 
-def test_create_edit_open_delete_text_file(page):
+def test_create_edit_open_delete_text_file(page, pytestconfig):
     """Every loop's create, open, edit and delete works, for
     TEXT_FILE_LOOP_DURATION_S. Step times go to
     evidence/.../rstudio_text_file_steps.csv (attached to Allure), rewritten
     after every loop so a stopped run keeps its results.
 
-    Flow: login -> launch new session -> setwd, Files pane to it -> loop
+    Flow: login -> quit a leftover session with this name -> launch the
+    session -> setwd, Files pane to it -> loop
     until the duration is up: [create text file (File > New File > Text
     File, type, save) -> close it -> open it (file.edit) -> edit it (type,
     Ctrl+S) -> close it -> delete it -> wait] -> quit session
     """
     if not WORKING_DIR:
         pytest.skip("RSTUDIO_WORKING_DIR not set - the text files are saved under it")
+    with full_screen_screenshots(enabled=pytestconfig.getoption("--headed", default=False)):
+        _run_loops(page)
+
+
+def _run_loops(page):
     csv_path = os.path.join(evidence_dir(), "rstudio_text_file_steps.csv")
     home_url, before_ids = login_and_snapshot(page)
     records, failures = [], []
@@ -63,10 +77,12 @@ def test_create_edit_open_delete_text_file(page):
             for r in records])
 
     try:
-        with allure_step("Launch a session"):
-            launch = launch_session(page, home_url)
+        with allure_step("Launch session %s" % SESSION_NAME):
+            quit_sessions_named(page, home_url, [SESSION_NAME])
+            launch = launch_session(page, home_url, session_name=SESSION_NAME)
             session_name = launch.session_name
             prepare_session(page, session_name)
+            save_screenshot(page, "session_ready_%s.png" % session_name)
         print("\n[rstudio-local] session %s launched in %.2fs; looping for %.0fs, %.0fs wait after each delete"
               % (session_name, launch.elapsed_s, LOOP_DURATION_S, LOOP_WAIT_S))
 
@@ -76,7 +92,8 @@ def test_create_edit_open_delete_text_file(page):
             loop += 1
             path = posixpath.join(text_file_folder(), "text_file_%s_%d.txt" % (RUN_STAMP, loop))
             with allure_step("Loop %d: %s" % (loop, posixpath.basename(path))):
-                loop_records, error = run_file_loop(page, session_name, path, loop)
+                loop_records, error = run_file_loop(page, session_name, path, loop,
+                                                    step_screenshots=loop == 1, failure_screenshot=True)
             records += loop_records
             write_rows()
             if error:
@@ -99,4 +116,4 @@ def test_create_edit_open_delete_text_file(page):
     finally:
         if records:
             write_rows()
-        cleanup_and_verify_sessions(page, home_url, before_ids)
+        cleanup_and_verify_sessions(page, home_url, before_ids, session_names=[SESSION_NAME])

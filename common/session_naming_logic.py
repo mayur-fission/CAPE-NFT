@@ -15,8 +15,14 @@ from common import locators
 AUTO_PERF_NAME_PREFIX = "AUTO_PERF_SESSION_"
 # test_rstudio_run_r_script_perf
 RUN_R_SESSION_NAME_PREFIX = "Run_R_session_"
-# test_167 / test_168 / test_168_multiple_times
-TEST_167_NAME_PREFIX = "167_AUTO_SESSION_"
+# test_167: one session with a fixed name (each run quits a leftover one first)
+TEST_167_SESSION_NAME = "SESSION_TEST_167"
+# test_create_edit_open_delete_text_file: one session with a fixed name
+INTERACTIVE_CRUD_SESSION_NAME = "SESSION_INTERACTIVE_CRUD"
+# Earlier test_167 names (167_AUTO_SESSION_<N>), kept only so housekeeping
+# still quits sessions and deletes folders left under them
+LEGACY_TEST_167_NAME_PREFIX = "167_AUTO_SESSION_"
+# test_168 / test_168_multiple_times
 TEST_168_MULTIPLE_TIMES_NAME_PREFIX = "168M_AUTO_SESSION_"
 TEST_168_NAME_PREFIX = "168_AUTO_SESSION_"
 # test_create_and_launch_multiple_sessions_user1 / _user2: AUTO_SESSION_U<n>_
@@ -92,7 +98,8 @@ AUTOMATION_NAME_PREFIXES = (AUTO_PERF_NAME_PREFIX, RUN_R_SESSION_NAME_PREFIX, US
 # what test_cleanup_leftover_testdata deletes. Excludes the mrgsolve prefix:
 # mrgsolve output (MRGSOLVE_VALIDATION_* run folders) is never deleted.
 SESSION_FOLDER_NAME_PREFIXES = (AUTO_PERF_NAME_PREFIX, RUN_R_SESSION_NAME_PREFIX, USER_SESSION_NAME_PREFIX,
-                                TEST_167_NAME_PREFIX, TEST_168_NAME_PREFIX, TEST_168_MULTIPLE_TIMES_NAME_PREFIX,
+                                TEST_167_SESSION_NAME, INTERACTIVE_CRUD_SESSION_NAME, LEGACY_TEST_167_NAME_PREFIX,
+                                TEST_168_NAME_PREFIX, TEST_168_MULTIPLE_TIMES_NAME_PREFIX,
                                 CONCURRENT_SESSION_PREFIX, U1_CONCURRENT_SESSION_PREFIX, CONCURRENT_BATCH_SESSION_PREFIX,
                                 CONCURRENT_10MIN_SESSION_PREFIX, CONCURRENT_30MIN_SESSION_PREFIX,
                                 U1_CONCURRENT_10MIN_SESSION_PREFIX, U1_CONCURRENT_30MIN_SESSION_PREFIX,

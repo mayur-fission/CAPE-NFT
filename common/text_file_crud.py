@@ -11,6 +11,7 @@ steps the way it groups scripts.
 import posixpath
 import time
 
+from common.evidence import save_screenshot
 from common.rstudio_console_commands import r_string, read_text_file, run_console_command, wait_for_console_ready
 from common.rstudio_files import close_all_editor_files
 from common.rstudio_text_operations import (
@@ -54,15 +55,17 @@ def prepare_session(page, session_name, working_dir=None):
                         % r_string(working_dir), timeout_ms=STEP_TIMEOUT_MS)
 
 
-def _steps(page, session_name, path):
+def _steps(page, session_name, path, snap):
     """(step, fn) for one loop; each fn checks its result and returns the
-    step's seconds."""
+    step's seconds. snap(step) is called once the step's result shows (before
+    the tab is closed) - for its screenshot."""
     def create():
         created = create_text_file(page, content=CREATE_CONTENT, file_name=posixpath.basename(path),
                                    timeout_ms=STEP_TIMEOUT_MS)
         on_disk = read_text_file(page, path)
         assert on_disk is not None, "%s was not created (saved in %s?)" % (path, created.folder)
         assert on_disk.strip() == CREATE_CONTENT, "%s has %r, expected %r" % (path, on_disk, CREATE_CONTENT)
+        snap("create")
         close_all_editor_files(page, session_name)
         return created.elapsed_s
 
@@ -70,29 +73,40 @@ def _steps(page, session_name, path):
         open_s, shown = open_file_in_editor(page, path, timeout_ms=STEP_TIMEOUT_MS)
         shown = [line for line in shown if line.strip()]
         assert shown == [CREATE_CONTENT], "the editor shows %r for %s" % (shown, path)
+        snap("open")
         return open_s
 
     def edit():  # in the tab open_() left active
         edit_s = append_and_save_active_tab(page, EDIT_CONTENT, path, timeout_ms=STEP_TIMEOUT_MS)
         lines = (read_text_file(page, path) or "").strip().splitlines()
         assert lines == [CREATE_CONTENT, EDIT_CONTENT], "%s has %r after the edit" % (path, lines)
+        snap("edit")
         close_all_editor_files(page, session_name)
         return edit_s
 
     def delete():
-        return delete_file(page, path, timeout_ms=STEP_TIMEOUT_MS)
+        delete_s = delete_file(page, path, timeout_ms=STEP_TIMEOUT_MS)
+        snap("delete")
+        return delete_s
 
     return zip(STEPS, (create, open_, edit, delete))
 
 
-def run_file_loop(page, session_name, path, loop):
+def run_file_loop(page, session_name, path, loop, step_screenshots=False, failure_screenshot=False):
     """One loop on the file `path`. Returns (records, error): a run record
     per step done (the failed one with its status, ended None) and the
     "<step> failed: <reason>" that stopped the loop, else None. After a
     failure the tab is closed and the file deleted, so the next loop starts
-    clean."""
+    clean. step_screenshots: screenshot each step's result as
+    loop<N>_<step>_<session>.png; failure_screenshot: screenshot a failed
+    step as loop<N>_<step>_failed_<session>.png. Both are taken after the
+    step's timing, so they never add to it."""
+    def snap(step):
+        if step_screenshots:
+            save_screenshot(page, "loop%d_%s_%s.png" % (loop, step, session_name), always=True)
+
     records = []
-    for step, fn in _steps(page, session_name, path):
+    for step, fn in _steps(page, session_name, path, snap):
         record = {"session_name": session_name, "script": step, "loop": loop, "started": time.time(),
                   "ended": None, "status": "not run"}
         records.append(record)
@@ -101,6 +115,8 @@ def run_file_loop(page, session_name, path, loop):
         except Exception as exc:
             reason = " ".join(str(exc).split())[:300]
             record["status"] = "failed: %s" % reason
+            if failure_screenshot:
+                save_screenshot(page, "loop%d_%s_failed_%s.png" % (loop, step, session_name), always=True)
             close_all_editor_files(page, session_name)
             try:
                 run_console_command(page, "unlink(%s)" % r_string(path), timeout_ms=STEP_TIMEOUT_MS)

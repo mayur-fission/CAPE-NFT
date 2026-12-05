@@ -66,7 +66,7 @@ def run_script_in_concurrent_sessions(browser_name, launch_args, context_args, u
                                       script_timeout_ms, stagger_s=0, attempts=3, launch_timeout_ms=180000,
                                       retry_wait_s=15, delete_output=False, poll_interval_ms=500,
                                       start_together=True, summary_file=None, session_folders=None,
-                                      after_run=None, after_prepare=None, after_prepare_s=0):
+                                      after_run=None, after_prepare=None, after_prepare_s=0, plain_source=False):
     """Run `script_path` in `session_names` spread over `browser_count`
     browsers (started `stagger_s` apart), each run timed. `script_path` can
     also be {session name: script path}, a script of its own per session.
@@ -94,6 +94,8 @@ def run_script_in_concurrent_sessions(browser_name, launch_args, context_args, u
     take per browser, in seconds (for the stuck-browser and cleanup waits).
     after_run: called as after_run(page, record) once a session's script has
     finished - see run_script_in_launched_sessions().
+    plain_source: clear each console and type only source('<script>') -
+    see run_script_in_launched_sessions().
     Returns (runs, errors): run records, "browser <B>: <error>" per failure.
     """
     log_step("Starting %s: R script %s in %d session(s) over %d browser(s), as user %d",
@@ -135,7 +137,7 @@ def run_script_in_concurrent_sessions(browser_name, launch_args, context_args, u
             ready, progress, launch_failed, attempts, launch_timeout_ms, retry_wait_s,
             script_path, output_dir, output_file_name, script_timeout_ms, delete_output, poll_interval_ms,
             start_together, cleanup_wait_s, cleanup, summary_file, start_delays[prefix], session_folders,
-            after_run, after_prepare,
+            after_run, after_prepare, plain_source,
         )
 
     results = run_in_parallel_browsers(
@@ -173,7 +175,8 @@ def _run_script_in_browser(context, prefix, session_names, user, label, ready, p
                            attempts, launch_timeout_ms, retry_wait_s, script_path, output_dir,
                            output_file_name, script_timeout_ms, delete_output=False, poll_interval_ms=500,
                            start_together=True, cleanup_wait_s=3600, cleanup=None, summary_file=None,
-                           start_delay_s=0, session_folders=None, after_run=None, after_prepare=None):
+                           start_delay_s=0, session_folders=None, after_run=None, after_prepare=None,
+                           plain_source=False):
     """One browser's part of run_script_in_concurrent_sessions(); a browser
     whose launch fails adds its prefix to `launch_failed`. Each stage is
     recorded in `progress` (a BrowserProgress), which also holds the wait
@@ -254,7 +257,7 @@ def _run_script_in_browser(context, prefix, session_names, user, label, ready, p
             launched, script_path, working_dir=output_dir, timeout_ms=script_timeout_ms,
             output_path=output_file_name, per_session_dir=True, delete_output=delete_output,
             poll_interval_ms=poll_interval_ms, prepared=prepared, summary_file=summary_file,
-            after_run=after_run,
+            after_run=after_run, plain_source=plain_source,
         )
         failures = report_failed_runs(runs, label, started)
         assert not failures, "runs that did not finish: %s" % failures

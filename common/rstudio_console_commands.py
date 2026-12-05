@@ -144,9 +144,10 @@ def _read_console_block(page, r_statements, timeout_ms, what):
     )
 
 
-def r_source_command(script_path):
-    """R command that source()s `script_path`."""
-    return "source(%s)" % r_string(script_path)
+def r_source_command(script_path, plain=False):
+    """R command that source()s `script_path`; plain: as a person types it,
+    source('/path/script.R')."""
+    return "source(%s)" % (r_single_quoted(script_path) if plain else r_string(script_path))
 
 
 def get_file_size(page, path, timeout_ms=10000):
@@ -274,6 +275,84 @@ def submit_console_command(page, command, confirm=True):
     )
     _type_command(page, full_command, marker=marker if confirm else None)
     return marker, time.time()
+
+
+def r_single_quoted(value):
+    """`value` as an escaped, single-quoted R string literal - the way a
+    person types it, e.g. '/home/u/run_mrgsolve.R'."""
+    return "'%s'" % str(value).replace("\\", "\\\\").replace("'", "\\'")
+
+
+def clear_console(page, timeout_ms=10000):
+    """Clear the console output, as Ctrl+L does by hand (falling back to
+    typing cat("\\014"), which clears it too, echo included). Returns True
+    once the console is empty; never raises."""
+    def _empty():
+        deadline = time.time() + timeout_ms / 1000.0
+        while time.time() < deadline:
+            if not get_console_output(page).strip():
+                return True
+            page.wait_for_timeout(_POLL_INTERVAL_MS)
+        return False
+
+    try:
+        page.locator(locators.CONSOLE_INPUT_SELECTOR).first.click(force=True, timeout=CONSOLE_WAIT_TIMEOUT_MS)
+        page.keyboard.press("Control+L")
+        if _empty():
+            return True
+        _type_command(page, 'cat("\\014")')
+        if _empty():
+            return True
+    except Exception as exc:
+        print("\n[rstudio-local] could not clear the console: %s" % " ".join(str(exc).split())[:200])
+        return False
+    print("\n[rstudio-local] the console did not clear - carrying on")
+    return False
+
+
+def type_plain_command(page, command):
+    """Type `command` into the console exactly as given (no wrapper) and
+    press Enter, waiting until the console echoes it. Does not wait for it
+    to finish and cannot tell whether it worked - see
+    submit_plain_console_command() for a plain command that is tracked."""
+    _type_command(page, command, marker=command)
+    return time.time()
+
+
+_PLAIN_CALLBACK = "AUTO_PERF_PLAIN"
+
+
+def submit_plain_console_command(page, command, clear=True):
+    """Like submit_console_command(), but the console shows only `command`,
+    typed as a person would (e.g. source('/path/run_mrgsolve.R')), not the
+    tryCatch() wrapper.
+
+    First a setup command (wrapped, waited for) arms R: a task callback
+    prints the done marker once `command` has finished, and an error option
+    prints the failure marker if it stops with an error - so
+    is_console_command_done() / wait_for_console_command() work as usual.
+    Then, with `clear`, the console is cleared (setup included) and
+    `command` alone is typed. Both are undone once `command` ends.
+    Returns (marker, started).
+    """
+    marker = _unique_marker("DONE")
+    name = r_string(_PLAIN_CALLBACK)
+    drop_callback = "if (%s %%in%% getTaskCallbackNames()) removeTaskCallback(%s)" % (name, name)
+    setup = (
+        "local({target <- deparse(parse(text = %s)[[1]]); done <- %s; failed <- %s; old <- getOption('error'); "
+        "%s; "
+        "options(error = function() {cat(failed, ': Error: ', substr(gsub('[\\r\\n]+', ' ', geterrmessage()), "
+        "1, 500), '%s', '\\n', sep=''); options(error = old); %s}); "
+        "invisible(addTaskCallback(function(expr, value, ok, visible) {"
+        "if (!identical(deparse(expr), target)) return(TRUE); "
+        "cat(done, '\\n', sep=''); options(error = old); FALSE}, name = %s))})"
+        % (r_string(command), _r_split_literal(marker), _r_split_literal(_fail_marker(marker)),
+           drop_callback, _VALUE_END, drop_callback, name)
+    )
+    run_console_command(page, setup, timeout_ms=60000)
+    if clear:
+        clear_console(page)
+    return marker, type_plain_command(page, command)
 
 
 def is_console_command_done(page, marker):

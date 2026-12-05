@@ -18,6 +18,7 @@ from common.rstudio_console_commands import (
     RCommandError,
     is_console_command_done,
     submit_console_command,
+    submit_plain_console_command,
     wait_for_console_command,
 )
 
@@ -124,20 +125,27 @@ def _capture_start_banner(page, record, what=None):
     return True
 
 
-def submit_in_each(ready, command, what=None):
+def submit_in_each(ready, command, what=None, plain=False):
     """Submit `command` without waiting in each (page, record, context) of
     `ready`, setting record["started"], and screenshot each console as
     console_input_<session name>.png. Returns the (page, marker, record,
     context) tuples for wait_for_console_runs(); a submit that fails is
     recorded in its record instead. With `what` (e.g. "R script x.R"),
-    each start or failed start is logged with log_step().
+    each start or failed start is logged with log_step(). plain: clear
+    each console first and type `command` alone, as a person would
+    (submit_plain_console_command()); the console_input screenshot is then
+    always taken.
     """
     pending = []
     for page, record, context in ready:
         try:
-            # start banners already in the console (an earlier run): only a new one counts
-            record["_banner_base"] = _start_banner_count(page)
-            marker, record["started"] = submit_console_command(page, command)
+            if plain:
+                marker, record["started"] = submit_plain_console_command(page, command)
+                record["_banner_base"] = 0  # the console was cleared
+            else:
+                # start banners already in the console (an earlier run): only a new one counts
+                record["_banner_base"] = _start_banner_count(page)
+                marker, record["started"] = submit_console_command(page, command)
             pending.append((page, marker, record, context))
             if what:
                 log_step("%s started execution in session %s", what, record["session_name"])
@@ -147,7 +155,7 @@ def submit_in_each(ready, command, what=None):
                 log_step("%s could not be started in session %s: %s", what, record["session_name"], exc)
             save_screenshot(page, "console_failed_%s.png" % record["session_name"], always=True)
     for page, _, record, _ in pending:
-        save_screenshot(page, "console_input_%s.png" % record["session_name"])
+        save_screenshot(page, "console_input_%s.png" % record["session_name"], always=plain)
     return pending
 
 

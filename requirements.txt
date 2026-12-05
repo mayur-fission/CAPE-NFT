@@ -15,6 +15,9 @@ pytest-playwright==0.8.0
 # Screenshots of a stuck browser over DevTools (common/parallel_browsers.py;
 # optional - without it only the tab list is saved)
 websocket-client==1.9.0
+# Full-screen screenshots (address bar and taskbar clock) in headed runs of
+# test_167 and test_create_edit_open_delete_text_file (common/evidence.py)
+mss==10.2.0
 
 # --- Settings ------------------------------------------------------------------
 # Loads .env (config/config.py)

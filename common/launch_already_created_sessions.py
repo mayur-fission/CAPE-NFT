@@ -134,7 +134,7 @@ def prepare_session_folders(launched, working_dir=None, per_session_dir=False, s
 def run_script_in_launched_sessions(launched, script_path, working_dir=None, timeout_ms=1800000,
                                     poll_interval_ms=500, output_path=None, per_session_dir=False,
                                     delete_output=False, on_poll=None, prepared=None, summary_file=None,
-                                    after_run=None):
+                                    after_run=None, plain_source=False):
     """In each session from launch_already_created_sessions(), setwd to
     `working_dir` (default RSTUDIO_WORKING_DIR; skipped if neither is set),
     or with per_session_dir to its own `working_dir`/<session name> folder
@@ -161,6 +161,8 @@ def run_script_in_launched_sessions(launched, script_path, working_dir=None, tim
     given, is called as after_run(page, record) once a session's script has
     finished, before its output is checked (e.g. to read more figures into
     the record); it runs in the browser's thread, so keep Allure out of it.
+    plain_source: clear each console and type only source('<script>'), as a
+    person would, instead of the tryCatch() wrapper (submit_in_each(plain=True)).
 
     Returns one run record per session (see common.script_timings); sessions
     that failed to open are recorded as such.
@@ -198,9 +200,11 @@ def run_script_in_launched_sessions(launched, script_path, working_dir=None, tim
         pending = []
         for path in dict.fromkeys(scripts[record["session_name"]] for _, record, _ in ready):
             pending += submit_in_each([r for r in ready if scripts[r[1]["session_name"]] == path],
-                                      r_source_command(path), what="R script %s" % posixpath.basename(path))
+                                      r_source_command(path, plain=plain_source),
+                                      what="R script %s" % posixpath.basename(path), plain=plain_source)
     else:
-        pending = submit_in_each(ready, r_source_command(script_path), what=what)
+        pending = submit_in_each(ready, r_source_command(script_path, plain=plain_source), what=what,
+                                 plain=plain_source)
     wait_for_console_runs(
         pending, timeout_ms, poll_interval_ms, on_done=_on_done,
         on_timeout=lambda page, record, _: report_console_timeout(page, record["session_name"]), on_poll=on_poll,
