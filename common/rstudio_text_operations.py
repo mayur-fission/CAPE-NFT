@@ -93,6 +93,35 @@ def _save_dialog_scope(page, name_field):
     return dialog.last if dialog.count() > 0 else page
 
 
+def _click_save_until_closed(page, name_field, timeout_ms, retry_every_ms=5000):
+    """Click the Save File dialog's Save button and wait for the dialog to
+    close. If it is still open after retry_every_ms (a click RStudio
+    ignored), press Enter in the file name field, then click Save again,
+    alternating, until timeout_ms."""
+    save_button = page.get_by_role("button", name=locators.SAVE_FILE_SAVE_BUTTON, exact=True)
+    deadline = time.time() + timeout_ms / 1000.0
+    attempt = 0
+    while True:
+        try:
+            if attempt % 2 == 0:
+                save_button.click(timeout=retry_every_ms)
+            else:
+                name_field.press("Enter", timeout=retry_every_ms)
+        except Exception:
+            if not name_field.is_visible():
+                return  # closed while clicking
+        wait_ms = min(retry_every_ms, max(0, int((deadline - time.time()) * 1000)))
+        try:
+            name_field.wait_for(state="hidden", timeout=max(wait_ms, 1))
+            return
+        except Exception:
+            if time.time() >= deadline:
+                raise RuntimeError("the Save File dialog did not close within %dms" % timeout_ms)
+        attempt += 1
+        print("[rstudio-local] Save File dialog still open, %s again"
+              % ("clicking Save" if attempt % 2 == 0 else "pressing Enter"))
+
+
 def save_file(page, folder=None, file_name=None, timeout_ms=30000, open_folder=True):
     """Save the active tab (Ctrl+S) into `folder` (default
     TEXT_FILE_SAVE_FOLDER) as `file_name` (default: next Text_<N>).
@@ -125,15 +154,16 @@ def save_file(page, folder=None, file_name=None, timeout_ms=30000, open_folder=T
 
     if open_folder:
         _save_dialog_scope(page, name_field).get_by_text(folder, exact=True).last.dblclick()
-        page.wait_for_timeout(1000)  # the dialog's listing re-renders for the new folder
+    # Let the dialog's listing (re-)render: a Save click while it is still
+    # loading is ignored and the dialog just stays open
+    page.wait_for_timeout(1000)
 
     if file_name is None:
         file_name = _next_auto_text_file_name(page)
     name_field.fill(file_name)
 
     started = time.time()
-    page.get_by_role("button", name=locators.SAVE_FILE_SAVE_BUTTON, exact=True).click()
-    name_field.wait_for(state="hidden", timeout=timeout_ms)
+    _click_save_until_closed(page, name_field, timeout_ms)
     elapsed = time.time() - started
 
     return TextFileCreation(elapsed_s=elapsed, file_name=file_name, folder=folder)
