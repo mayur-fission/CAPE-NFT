@@ -42,9 +42,11 @@ def text_file_folder(working_dir=None):
 
 def prepare_session(page, session_name, working_dir=None):
     """Get a freshly launched session ready for the loops: console ready, no
-    files open, working directory and Files pane at `working_dir` (default
-    RSTUDIO_WORKING_DIR) and its auto_test folder there - the Save File
-    dialog opens in the Files pane's folder and double-clicks auto_test."""
+    files open, working directory at `working_dir` (default
+    RSTUDIO_WORKING_DIR), its auto_test folder created there and the Files
+    pane kept open on auto_test, so the files show there as they are created
+    and deleted. The Save File dialog opens in the Files pane's folder, so
+    it saves straight into auto_test (create_text_file(open_folder=False))."""
     working_dir = working_dir or WORKING_DIR
     wait_for_console_ready(page)
     close_all_editor_files(page, session_name)
@@ -52,7 +54,7 @@ def prepare_session(page, session_name, working_dir=None):
     run_console_command(page, "dir.create(%s, showWarnings = FALSE)" % r_string(text_file_folder(working_dir)),
                         timeout_ms=STEP_TIMEOUT_MS)
     run_console_command(page, "if (exists('.rs.api.filesPaneNavigate')) .rs.api.filesPaneNavigate(%s)"
-                        % r_string(working_dir), timeout_ms=STEP_TIMEOUT_MS)
+                        % r_string(text_file_folder(working_dir)), timeout_ms=STEP_TIMEOUT_MS)
 
 
 def _steps(page, session_name, path, snap):
@@ -60,8 +62,9 @@ def _steps(page, session_name, path, snap):
     step's seconds. snap(step) is called once the step's result shows (before
     the tab is closed) - for its screenshot."""
     def create():
+        # the Files pane is on auto_test (prepare_session()), so the dialog already is
         created = create_text_file(page, content=CREATE_CONTENT, file_name=posixpath.basename(path),
-                                   timeout_ms=STEP_TIMEOUT_MS)
+                                   timeout_ms=STEP_TIMEOUT_MS, open_folder=False)
         on_disk = read_text_file(page, path)
         assert on_disk is not None, "%s was not created (saved in %s?)" % (path, created.folder)
         assert on_disk.strip() == CREATE_CONTENT, "%s has %r, expected %r" % (path, on_disk, CREATE_CONTENT)

@@ -90,12 +90,14 @@ def _save_dialog_scope(page, name_field):
     return dialog.last if dialog.count() > 0 else page
 
 
-def save_file(page, folder=None, file_name=None, timeout_ms=30000):
+def save_file(page, folder=None, file_name=None, timeout_ms=30000, open_folder=True):
     """Save the active tab (Ctrl+S) into `folder` (default
     TEXT_FILE_SAVE_FOLDER) as `file_name` (default: next Text_<N>).
 
     Retries Ctrl+S when the dialog doesn't appear, and double-clicks the
-    folder (a single click only selects it).
+    folder (a single click only selects it). The dialog opens in the Files
+    pane's folder: pass open_folder=False when the Files pane is already in
+    `folder`, so the dialog is too and saves there without the double-click.
 
     Returns TextFileCreation(elapsed_s, file_name, folder), where elapsed_s
     runs from clicking Save to the dialog closing.
@@ -118,8 +120,9 @@ def save_file(page, folder=None, file_name=None, timeout_ms=30000):
     if last_exc is not None:
         raise last_exc
 
-    _save_dialog_scope(page, name_field).get_by_text(folder, exact=True).last.dblclick()
-    page.wait_for_timeout(1000)  # the dialog's listing re-renders for the new folder
+    if open_folder:
+        _save_dialog_scope(page, name_field).get_by_text(folder, exact=True).last.dblclick()
+        page.wait_for_timeout(1000)  # the dialog's listing re-renders for the new folder
 
     if file_name is None:
         file_name = _next_auto_text_file_name(page)
@@ -133,13 +136,14 @@ def save_file(page, folder=None, file_name=None, timeout_ms=30000):
     return TextFileCreation(elapsed_s=elapsed, file_name=file_name, folder=folder)
 
 
-def create_text_file(page, content=None, folder=None, file_name=None, timeout_ms=30000):
+def create_text_file(page, content=None, folder=None, file_name=None, timeout_ms=30000, open_folder=True):
     """Open a new text tab, type `content` (default DEFAULT_TEXT_FILE_CONTENT)
-    and save it with save_file(). Returns the TextFileCreation from save_file().
+    and save it with save_file() (open_folder: see there). Returns the
+    TextFileCreation from save_file().
     """
     open_new_text_tab(page, timeout_ms=timeout_ms)
     type_in_active_tab(page, content or DEFAULT_TEXT_FILE_CONTENT, timeout_ms=timeout_ms)
-    return save_file(page, folder=folder, file_name=file_name, timeout_ms=timeout_ms)
+    return save_file(page, folder=folder, file_name=file_name, timeout_ms=timeout_ms, open_folder=open_folder)
 
 
 def _wait_until(page, check, what, timeout_ms, poll_ms=500):
