@@ -20,19 +20,31 @@ evidence/mrgsolve_run_summary_<TIMINGS_LABEL>.csv. All are attached to Allure.
 
 The console is kept as a person would leave it. Step 3: the Files pane is
 opened on the run folder, the console cleared and setwd('<run folder>') typed
-there (screenshot working_directory_set_<session>.png). Step 4: the console
+there (screenshot working_directory_set_<session>.png), then getwd() typed to
+confirm it (screenshot working_directory_confirmed_<session>.png). Step 4: the console
 is cleared again and only source('<TEST_167_SCRIPT>') typed - no wrapper
 command (common/rstudio_console_commands.py, submit_plain_console_command());
 the console is screenshotted as soon as the command is in
 (console_input_<session>.png) and once the script prints its start banner
 (script_started_<session>.png).
 
-With --headed, every screenshot (login, session launch, working directory,
-script started, script finished, failures) is of the whole screen - browser address bar and taskbar
+The browser always opens visible and maximized (with or without --headed),
+and every screenshot (login, session launch, working directory, packages,
+libraries, script opened, script started, script finished, failures) is of
+the whole screen - browser address bar and taskbar
 date and time included (common/evidence.py).
 
-The R packages the script needs are not checked here: run
-test_mrgsolve_setup.py first (once per user/server) to install them.
+Step 5: after getwd(), the R packages the script needs (TEST_167_PACKAGES,
+default mrgsolve, dplyr, ggplot2) are installed by typing
+install.packages(c("mrgsolve", "dplyr", "ggplot2")) in the console
+(screenshots packages_install_started_<session>.png and
+packages_installed_<session>.png). Step 6: library(mrgsolve), library(dplyr),
+library(ggplot2) are typed one by one to confirm them (screenshot
+libraries_loaded_<session>.png); an error in either step fails the session
+before the script starts. Step 7: the script is opened in the editor by
+typing file.edit('<TEST_167_SCRIPT>') and its TARGET_SECONDS setting
+(the run time) is highlighted and screenshotted
+(script_opened_<session>.png); the line is also logged.
 """
 import posixpath
 import time
@@ -43,8 +55,9 @@ from common.concurrent_sessions import run_script_in_concurrent_sessions
 from common.evidence import full_screen_screenshots, save_screenshot
 from common.mrgsolve_summary import read_mrgsolve_summary, report_run_summaries
 from common.result_printing import summarize_concurrent_runs
-from common.rstudio_console_commands import (clear_console, get_console_output, r_single_quoted, r_string,
-                                             run_console_command, type_plain_command)
+from common.rstudio_console_commands import (arm_plain_commands, clear_console, get_console_output,
+                                             r_single_quoted, r_string, run_console_command,
+                                             type_plain_command, wait_for_console_command)
 from common.script_timings import script_timings_csv_path, write_script_timings_csv
 from common.session_naming_logic import TEST_167_SESSION_NAME
 from common.session_time_report import describe_run, generate_session_time_report
@@ -81,16 +94,62 @@ NO_LIMIT_MIN = 7 * 24 * 60
 # Same name as the run folder: this run's CSV, charts and summary never
 # overwrite another run's
 TIMINGS_LABEL = RUN_FOLDER
-# Longest the working-directory step (after_prepare) may take per browser
-SHOW_WORKING_DIR_S = 120
+# Step 5: packages installed with install.packages() before the script runs
+PACKAGES = [p.strip() for p in env("TEST_167_PACKAGES", "mrgsolve,dplyr,ggplot2").split(",") if p.strip()]
+INSTALL_COMMAND = "install.packages(c(%s))" % ", ".join(r_string(p) for p in PACKAGES)
+# Step 6: each package loaded to confirm the install
+LIBRARY_COMMANDS = ["library(%s)" % p for p in PACKAGES]
+# Longest one library() may take
+LIBRARY_TIMEOUT_S = 300
+# Longest the install may take (mrgsolve compiles from source on Linux)
+INSTALL_TIMEOUT_MIN = float(env("TEST_167_INSTALL_TIMEOUT_MIN", "60"))
+# Step 7: the setting shown when the script is opened in the editor
+SCRIPT_SETTING = "TARGET_SECONDS"
+OPEN_SCRIPT_TIMEOUT_S = 60
+# Longest steps 3 to 7 (after_prepare) may take per browser
+SHOW_WORKING_DIR_S = (120 + INSTALL_TIMEOUT_MIN * 60 + LIBRARY_TIMEOUT_S * len(LIBRARY_COMMANDS)
+                      + OPEN_SCRIPT_TIMEOUT_S)
+
+
+class PackageInstallFailed(RuntimeError):
+    """Step 5 or 6 failed; the session's run is recorded as "package install failed: ..."."""
+    status_prefix = "package install failed"
+
+
+class OpenScriptFailed(RuntimeError):
+    """Step 7 failed; the session's run is recorded as "open script failed: ..."."""
+    status_prefix = "open script failed"
+
+
+# Finds the editor (not the console) holding the script, selects the first
+# `setting` in it - which scrolls it into view - and returns that line's
+# text, or null while the file is not open yet.
+_HIGHLIGHT_SETTING_JS = """(setting) => {
+    for (const el of document.querySelectorAll('.ace_editor')) {
+        if (el.closest('#rstudio_console_input') || !el.offsetParent) continue;
+        const editor = el.env && el.env.editor;
+        if (!editor || !editor.getValue().includes(setting)) continue;
+        editor.focus();
+        const range = editor.find(setting, {wrap: true, caseSensitive: true, wholeWord: true});
+        if (!range) continue;
+        editor.centerSelection();
+        return editor.session.getLine(range.start.row).trim();
+    }
+    return null;
+}"""
 
 
 def show_working_directory(launched, prepared):
     """Test step 3, as a person does it, once the runner has created the
     run folder and set it as the working directory: Files pane on the run
-    folder -> clear the console -> type setwd('<run folder>') -> screenshot.
-    A session where this fails is marked failed in `prepared`, so its script
-    is not run."""
+    folder -> clear the console -> type setwd('<run folder>') -> screenshot
+    -> type getwd() and check it prints the run folder -> screenshot. Then
+    test step 5: type install.packages(c(...)) -> screenshot -> wait until
+    it ends -> screenshot; test step 6: type library(<package>) for each,
+    waiting for each, -> screenshot; test step 7: file.edit('<script>'),
+    TARGET_SECONDS highlighted -> screenshot. A session
+    where this fails is marked failed in `prepared`, so its script is not
+    run."""
     for session in launched:
         folder, error = prepared.get(session.session_name, (None, None))
         if error is not None or not folder:
@@ -99,6 +158,10 @@ def show_working_directory(launched, prepared):
         try:
             run_console_command(page, "if (exists('.rs.api.filesPaneNavigate')) .rs.api.filesPaneNavigate(%s)"
                                 % r_string(folder), timeout_ms=60000)
+            # Set R up now to report the end of step 5's install and of each of
+            # step 6's library() calls, so that no setup command shows in the
+            # console between getwd() and them
+            markers = arm_plain_commands(page, [INSTALL_COMMAND] + LIBRARY_COMMANDS)
             clear_console(page)
             type_plain_command(page, "setwd(%s)" % r_single_quoted(folder))
             page.wait_for_timeout(1500)  # setwd answers at once; let the console settle
@@ -107,20 +170,88 @@ def show_working_directory(launched, prepared):
             log_step("Working directory set to %s in session %s with setwd() in the console",
                      folder, session.session_name)
             save_screenshot(page, "working_directory_set_%s.png" % session.session_name, always=True)
+            # Confirm it: getwd() prints [1] "<run folder>"
+            type_plain_command(page, "getwd()")
+            expected = '"%s"' % folder.rstrip("/")
+            deadline = time.time() + 30
+            while expected not in get_console_output(page):
+                if time.time() > deadline:
+                    raise RuntimeError("getwd() did not show %s: %s"
+                                       % (folder, " ".join(get_console_output(page).split())[-300:]))
+                page.wait_for_timeout(500)
+            log_step("getwd() confirms the working directory %s in session %s", folder, session.session_name)
+            save_screenshot(page, "working_directory_confirmed_%s.png" % session.session_name, always=True)
         except Exception as exc:
             log_step("Could not set the working directory with setwd() in session %s: %s", session.session_name, exc)
             save_screenshot(page, "working_directory_failed_%s.png" % session.session_name, always=True)
             prepared[session.session_name] = (folder, exc)
+            continue
+        try:
+            install_packages(page, session.session_name, markers[0])
+            load_libraries(page, session.session_name, markers[1:])
+        except Exception as exc:
+            log_step("Could not install the packages in session %s: %s", session.session_name, exc)
+            save_screenshot(page, "packages_install_failed_%s.png" % session.session_name, always=True)
+            prepared[session.session_name] = (folder, PackageInstallFailed(" ".join(str(exc).split())[:300]))
+            continue
+        try:
+            open_script(page, session.session_name)
+        except Exception as exc:
+            log_step("Could not open %s in the editor in session %s: %s", SCRIPT_PATH, session.session_name, exc)
+            save_screenshot(page, "script_open_failed_%s.png" % session.session_name, always=True)
+            prepared[session.session_name] = (folder, OpenScriptFailed(" ".join(str(exc).split())[:300]))
 
 
-def test_mrgsolve_single_session_167(browser_name, browser_type_launch_args, browser_context_args, pytestconfig):
+def install_packages(page, session_name, marker):
+    """Test step 5: type INSTALL_COMMAND in the console as it is (armed
+    with arm_plain_commands(), `marker`), screenshot, wait until it ends,
+    screenshot. install.packages() only warns when a package fails to
+    install: step 6's library() calls are the check."""
+    started = type_plain_command(page, INSTALL_COMMAND)
+    log_step("%s typed in session %s", INSTALL_COMMAND, session_name)
+    save_screenshot(page, "packages_install_started_%s.png" % session_name, always=True)
+    seconds = wait_for_console_command(page, marker, started, timeout_ms=int(INSTALL_TIMEOUT_MIN * 60000))
+    log_step("%s finished in session %s after %.0fs", INSTALL_COMMAND, session_name, seconds)
+    save_screenshot(page, "packages_installed_%s.png" % session_name, always=True)
+
+
+def load_libraries(page, session_name, markers):
+    """Test step 6: type each of LIBRARY_COMMANDS in the console as it is
+    (armed with arm_plain_commands(), `markers`), waiting for each - an
+    error (e.g. there is no package called ...) raises - then screenshot."""
+    for command, marker in zip(LIBRARY_COMMANDS, markers):
+        started = type_plain_command(page, command)
+        seconds = wait_for_console_command(page, marker, started, timeout_ms=LIBRARY_TIMEOUT_S * 1000)
+        log_step("%s loaded without errors in session %s (%.1fs)", command, session_name, seconds)
+    save_screenshot(page, "libraries_loaded_%s.png" % session_name, always=True)
+
+
+def open_script(page, session_name):
+    """Test step 7: type file.edit('<script>') in the console, wait until
+    the script shows in the editor, highlight its SCRIPT_SETTING line
+    (TARGET_SECONDS, the run time) and screenshot it."""
+    type_plain_command(page, "file.edit(%s)" % r_single_quoted(SCRIPT_PATH))
+    deadline = time.time() + OPEN_SCRIPT_TIMEOUT_S
+    line = None
+    while line is None:
+        if time.time() > deadline:
+            raise RuntimeError("%s did not open in the editor, or has no %s" % (SCRIPT_PATH, SCRIPT_SETTING))
+        page.wait_for_timeout(500)
+        line = page.evaluate(_HIGHLIGHT_SETTING_JS, SCRIPT_SETTING)
+    page.wait_for_timeout(500)  # let the editor scroll and paint the selection
+    log_step("%s opened in the editor in session %s: %s", posixpath.basename(SCRIPT_PATH), session_name, line)
+    save_screenshot(page, "script_opened_%s.png" % session_name, always=True)
+
+
+def test_mrgsolve_single_session_167(browser_name, browser_type_launch_args, browser_context_args):
     """The mrgsolve R script runs in one new session until it stops by
     itself, in this run's MRGSOLVE_VALIDATION_<datetime> folder; its
     timing and run summary are reported.
 
     Flow: login -> quit a leftover session with this name -> launch the
     session -> create the run folder, setwd there -> Files pane on it, clear
-    the console, type setwd('<run folder>'), screenshot -> clear the console,
+    the console, type setwd('<run folder>'), screenshot -> type getwd(),
+    check it shows the run folder, screenshot -> clear the console,
     type source('<script>'), screenshot -> wait until it finishes -> read its run summary -> close tab -> quit the
     session -> timings CSV, charts and run summary table
     """
@@ -128,9 +259,14 @@ def test_mrgsolve_single_session_167(browser_name, browser_type_launch_args, bro
         pytest.skip("TEST_167_SCRIPT is not set - set it in .env (on Jenkins: in the environment's .env "
                     "credential) to the path of run_mrgsolve.R")
     print("\n[rstudio-local] test_167 run folder: %s" % RUN_DIR)
-    with full_screen_screenshots(enabled=pytestconfig.getoption("--headed", default=False)):
+    # Always a visible, maximized browser (even without --headed): every
+    # screenshot is of the whole screen, address bar and taskbar date and
+    # time included
+    launch_args = {**browser_type_launch_args, "headless": False}
+    context_args = {**browser_context_args, "no_viewport": True}
+    with full_screen_screenshots():
         runs, errors = run_script_in_concurrent_sessions(
-            browser_name, browser_type_launch_args, browser_context_args, USER, SESSION_NAMES, BROWSER_COUNT,
+            browser_name, launch_args, context_args, USER, SESSION_NAMES, BROWSER_COUNT,
             TIMINGS_LABEL, SCRIPT_PATH, WORKING_DIR, None, int(NO_LIMIT_MIN * 60000),
             attempts=LAUNCH_ATTEMPTS, launch_timeout_ms=int(LAUNCH_TIMEOUT_MIN * 60000),
             retry_wait_s=LAUNCH_RETRY_WAIT_S,

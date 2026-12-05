@@ -18,6 +18,7 @@ import time
 from contextlib import contextmanager
 
 from common.perf_report import attach_allure_file
+from common.step_log import log_step
 
 from config.config import env, evidence_dir
 from common.rstudio_console_commands import read_text_file
@@ -53,7 +54,7 @@ def full_screen_screenshots(enabled=True):
     desktop someone is logged in to - pass enabled=False otherwise, and
     nothing changes. A capture that fails, or comes out black (no desktop,
     e.g. a Jenkins agent run as a Windows service), falls back to the
-    page-only screenshot."""
+    page-only screenshot, and the reason is written to the step log."""
     previous = _full_screen["on"]
     _full_screen["on"] = bool(enabled)
     if enabled:
@@ -87,6 +88,12 @@ def _raise_browser_window(page):
             pass
 
 
+def _capture_fallback(reason):
+    """Say - in the console and the step log - why a full-screen capture
+    became a page-only screenshot."""
+    log_step("WARNING: full-screen capture not possible (%s) - saving a page-only screenshot instead", reason)
+
+
 def _save_screen_capture(page, path):
     """Bring `page`'s tab to the front and save the whole screen (every
     monitor) to `path` as PNG. Returns False, saving nothing, if it cannot."""
@@ -94,7 +101,7 @@ def _save_screen_capture(page, path):
         import mss
         import mss.tools
     except ImportError:
-        print("\n[rstudio-local] mss is not installed (pip install -r requirements.txt) - page screenshot only")
+        _capture_fallback("the mss package is not installed on this machine - pip install -r requirements.txt")
         return False
     with _screen_lock:
         try:
@@ -104,12 +111,13 @@ def _save_screen_capture(page, path):
             with mss.mss() as screen:
                 shot = screen.grab(screen.monitors[0])  # 0 = all monitors together
             if not max(shot.rgb[::997]):
-                print("\n[rstudio-local] screen capture is black (no desktop?) - page screenshot instead")
+                _capture_fallback("the screen capture is black - no visible desktop: the Remote Desktop / "
+                                  "Windows 365 window is minimized or locked, or the runner is a service")
                 return False
             mss.tools.to_png(shot.rgb, shot.size, output=path)
             return True
         except Exception as exc:
-            print("\n[rstudio-local] screen capture failed (%s) - page screenshot instead" % exc)
+            _capture_fallback("screen capture failed: %s" % " ".join(str(exc).split())[:200])
             return False
 
 

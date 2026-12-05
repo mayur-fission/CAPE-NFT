@@ -322,34 +322,52 @@ def type_plain_command(page, command):
 _PLAIN_CALLBACK = "AUTO_PERF_PLAIN"
 
 
-def submit_plain_console_command(page, command, clear=True):
-    """Like submit_console_command(), but the console shows only `command`,
-    typed as a person would (e.g. source('/path/run_mrgsolve.R')), not the
-    tryCatch() wrapper.
-
-    First a setup command (wrapped, waited for) arms R: a task callback
-    prints the done marker once `command` has finished, and an error option
-    prints the failure marker if it stops with an error - so
-    is_console_command_done() / wait_for_console_command() work as usual.
-    Then, with `clear`, the console is cleared (setup included) and
-    `command` alone is typed. Both are undone once `command` ends.
-    Returns (marker, started).
+def arm_plain_commands(page, commands):
+    """Set R up to report when each of `commands`, typed later one after
+    another as they are (type_plain_command()), finishes - without the
+    tryCatch() wrapper in the console. A setup command (wrapped, waited for)
+    arms a task callback that prints a command's done marker once it has
+    finished, and an error option that prints the failure marker of the
+    command running if it stops with an error, so is_console_command_done()
+    / wait_for_console_command() work as usual for each. Both are undone
+    once the last command ends, or at the first error. Other commands typed
+    in between (e.g. setwd(), getwd()) do not trigger it. Clear the console
+    afterwards to hide the setup. Returns the markers, in order.
     """
-    marker = _unique_marker("DONE")
+    markers = [_unique_marker("DONE") for _ in commands]
     name = r_string(_PLAIN_CALLBACK)
     drop_callback = "if (%s %%in%% getTaskCallbackNames()) removeTaskCallback(%s)" % (name, name)
     setup = (
-        "local({target <- deparse(parse(text = %s)[[1]]); done <- %s; failed <- %s; old <- getOption('error'); "
+        "local({targets <- vapply(c(%s), function(t) paste(deparse(parse(text = t)[[1]]), collapse = ' '), ''); "
+        "done <- c(%s); failed <- c(%s); state <- new.env(); state$i <- 1L; old <- getOption('error'); "
         "%s; "
-        "options(error = function() {cat(failed, ': Error: ', substr(gsub('[\\r\\n]+', ' ', geterrmessage()), "
-        "1, 500), '%s', '\\n', sep=''); options(error = old); %s}); "
-        "invisible(addTaskCallback(function(expr, value, ok, visible) {"
-        "if (!identical(deparse(expr), target)) return(TRUE); "
-        "cat(done, '\\n', sep=''); options(error = old); FALSE}, name = %s))})"
-        % (r_string(command), _r_split_literal(marker), _r_split_literal(_fail_marker(marker)),
-           drop_callback, _VALUE_END, drop_callback, name)
+        "options(error = function() {cat(failed[state$i], ': Error: ', "
+        "substr(gsub('[\\r\\n]+', ' ', geterrmessage()), 1, 500), '%s', '\\n', sep=''); options(error = old); %s}); "
+        "invisible(addTaskCallback(function(expr, value, ok, visible) {i <- state$i; "
+        "if (!identical(paste(deparse(expr), collapse = ' '), unname(targets[i]))) return(TRUE); "
+        "cat(done[i], '\\n', sep=''); state$i <- i + 1L; "
+        "if (state$i <= length(targets)) return(TRUE); options(error = old); FALSE}, name = %s))})"
+        % (", ".join(r_string(c) for c in commands), ", ".join(_r_split_literal(m) for m in markers),
+           ", ".join(_r_split_literal(_fail_marker(m)) for m in markers), drop_callback, _VALUE_END,
+           drop_callback, name)
     )
     run_console_command(page, setup, timeout_ms=60000)
+    return markers
+
+
+def arm_plain_command(page, command):
+    """arm_plain_commands() for one command. Returns its marker."""
+    return arm_plain_commands(page, [command])[0]
+
+
+def submit_plain_console_command(page, command, clear=True):
+    """Like submit_console_command(), but the console shows only `command`,
+    typed as a person would (e.g. source('/path/run_mrgsolve.R')), not the
+    tryCatch() wrapper: arm_plain_command(), then with `clear` the console is
+    cleared (setup included), then `command` alone is typed.
+    Returns (marker, started).
+    """
+    marker = arm_plain_command(page, command)
     if clear:
         clear_console(page)
     return marker, type_plain_command(page, command)
