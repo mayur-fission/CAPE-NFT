@@ -7,8 +7,8 @@ R script itself (TARGET_SECONDS), and the test simply waits until the script
 stops on its own. No output file is checked.
 
 Every run gets its own folder on the server,
-<TEST_167_WORKING_DIR (blank = the folder TEST_167_SCRIPT is in)>/167_mrgsolve_scenario1_<datetime>/
-(e.g. 167_mrgsolve_scenario1_20261109-143005), which is the session's working
+<TEST_167_WORKING_DIR (blank = the folder TEST_167_SCRIPT is in)>/MRGSOLVE_VALIDATION_<datetime>/
+(e.g. MRGSOLVE_VALIDATION_20261109-143005), which is the session's working
 directory: everything the script writes stays there (never deleted).
 
 Metrics, as in test_mrgsolve_concurrent.py: the session's timing goes to
@@ -47,7 +47,7 @@ SCRIPT_PATH = env("TEST_167_SCRIPT")
 WORKING_DIR = env("TEST_167_WORKING_DIR") or (posixpath.dirname(SCRIPT_PATH) if SCRIPT_PATH else None)
 RUN_STARTED = time.strftime("%Y%m%d-%H%M%S")
 # This run's own folder on the server - the session's working directory
-RUN_FOLDER = "167_mrgsolve_scenario1_%s" % RUN_STARTED
+RUN_FOLDER = "MRGSOLVE_VALIDATION_%s" % RUN_STARTED
 RUN_DIR = posixpath.join(WORKING_DIR, RUN_FOLDER) if WORKING_DIR else None
 LAUNCH_ATTEMPTS = int(env("TEST_167_LAUNCH_ATTEMPTS", "3"))
 # Longest one session launch attempt may take, in minutes
@@ -68,7 +68,7 @@ TIMINGS_LABEL = RUN_FOLDER
 
 def test_mrgsolve_single_session_167(browser_name, browser_type_launch_args, browser_context_args):
     """The mrgsolve R script runs in one new session until it stops by
-    itself, in this run's 167_mrgsolve_scenario1_<datetime> folder; its
+    itself, in this run's MRGSOLVE_VALIDATION_<datetime> folder; its
     timing and run summary are reported.
 
     Flow: login -> quit a leftover session with this name -> launch the
