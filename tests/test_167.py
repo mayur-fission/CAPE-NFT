@@ -43,8 +43,10 @@ library(ggplot2) are typed one by one to confirm them (screenshot
 libraries_loaded_<session>.png); an error in either step fails the session
 before the script starts. Step 7: the script is opened in the editor by
 typing file.edit('<TEST_167_SCRIPT>') and its TARGET_SECONDS setting
-(the run time) is highlighted and screenshotted
-(script_opened_<session>.png); the line is also logged.
+(the run time, e.g. TARGET_SECONDS <- 20 * 60) is scrolled into view - not
+selected - and screenshotted (script_opened_<session>.png); the line is also logged.
+Then every editor tab is closed (without saving), so the left side shows
+only the console, and screenshotted (editor_tabs_closed_<session>.png).
 """
 import posixpath
 import time
@@ -55,6 +57,7 @@ from common.concurrent_sessions import run_script_in_concurrent_sessions
 from common.evidence import full_screen_screenshots, save_screenshot
 from common.mrgsolve_summary import read_mrgsolve_summary, report_run_summaries
 from common.result_printing import summarize_concurrent_runs
+from common.rstudio_files import close_all_editor_files
 from common.rstudio_console_commands import (arm_plain_commands, clear_console, get_console_output,
                                              r_single_quoted, r_string, run_console_command,
                                              type_plain_command, wait_for_console_command)
@@ -106,9 +109,11 @@ INSTALL_TIMEOUT_MIN = float(env("TEST_167_INSTALL_TIMEOUT_MIN", "60"))
 # Step 7: the setting shown when the script is opened in the editor
 SCRIPT_SETTING = "TARGET_SECONDS"
 OPEN_SCRIPT_TIMEOUT_S = 60
+# Closing the editor tabs after step 7: the console command plus the wait for the tabs to go
+CLOSE_TABS_S = 60
 # Longest steps 3 to 7 (after_prepare) may take per browser
 SHOW_WORKING_DIR_S = (120 + INSTALL_TIMEOUT_MIN * 60 + LIBRARY_TIMEOUT_S * len(LIBRARY_COMMANDS)
-                      + OPEN_SCRIPT_TIMEOUT_S)
+                      + OPEN_SCRIPT_TIMEOUT_S + CLOSE_TABS_S)
 
 
 class PackageInstallFailed(RuntimeError):
@@ -121,22 +126,31 @@ class OpenScriptFailed(RuntimeError):
     status_prefix = "open script failed"
 
 
-# Finds the editor (not the console) holding the script, selects the first
-# `setting` in it - which scrolls it into view - and returns that line's
-# text, or null while the file is not open yet.
-_HIGHLIGHT_SETTING_JS = """(setting) => {
+# Finds the editor (not the console) holding the script and scrolls the line
+# that sets `setting` (e.g. TARGET_SECONDS <- 20 * 60) into view, without
+# selecting anything. Returns that line's text, or null while the file is
+# not open yet.
+_SHOW_SETTING_JS = """(setting) => {
+    const sets = new RegExp('^\\\\s*' + setting + '\\\\s*(<-|=)');
     for (const el of document.querySelectorAll('.ace_editor')) {
         if (el.closest('#rstudio_console_input') || !el.offsetParent) continue;
         const editor = el.env && el.env.editor;
-        if (!editor || !editor.getValue().includes(setting)) continue;
-        editor.focus();
-        const range = editor.find(setting, {wrap: true, caseSensitive: true, wholeWord: true});
-        if (!range) continue;
-        editor.centerSelection();
-        return editor.session.getLine(range.start.row).trim();
+        if (!editor) continue;
+        const lines = editor.session.getDocument().getAllLines();
+        const row = lines.findIndex(l => sets.test(l));
+        if (row < 0) continue;
+        editor.clearSelection();
+        editor.scrollToLine(row, true, false, () => {});
+        return lines[row].trim();
     }
     return null;
 }"""
+
+# Number of source editors (script tabs) still showing - the console's own
+# editor does not count. 0 once every tab is closed.
+_VISIBLE_SOURCE_EDITORS_JS = """() => Array.from(document.querySelectorAll('.ace_editor'))
+    .filter(el => !el.closest('#rstudio_console_input') && el.offsetParent).length"""
+CLOSE_TABS_TIMEOUT_S = 30
 
 
 def show_working_directory(launched, prepared):
@@ -147,7 +161,8 @@ def show_working_directory(launched, prepared):
     test step 5: type install.packages(c(...)) -> screenshot -> wait until
     it ends -> screenshot; test step 6: type library(<package>) for each,
     waiting for each, -> screenshot; test step 7: file.edit('<script>'),
-    TARGET_SECONDS highlighted -> screenshot. A session
+    TARGET_SECONDS line in view -> screenshot -> close all editor tabs,
+    only the console left -> screenshot. A session
     where this fails is marked failed in `prepared`, so its script is not
     run."""
     for session in launched:
@@ -228,8 +243,9 @@ def load_libraries(page, session_name, markers):
 
 def open_script(page, session_name):
     """Test step 7: type file.edit('<script>') in the console, wait until
-    the script shows in the editor, highlight its SCRIPT_SETTING line
-    (TARGET_SECONDS, the run time) and screenshot it."""
+    the script shows in the editor, scroll its SCRIPT_SETTING line
+    (TARGET_SECONDS <- 20 * 60, the run time) into view - nothing selected -
+    and screenshot it."""
     type_plain_command(page, "file.edit(%s)" % r_single_quoted(SCRIPT_PATH))
     deadline = time.time() + OPEN_SCRIPT_TIMEOUT_S
     line = None
@@ -237,10 +253,28 @@ def open_script(page, session_name):
         if time.time() > deadline:
             raise RuntimeError("%s did not open in the editor, or has no %s" % (SCRIPT_PATH, SCRIPT_SETTING))
         page.wait_for_timeout(500)
-        line = page.evaluate(_HIGHLIGHT_SETTING_JS, SCRIPT_SETTING)
-    page.wait_for_timeout(500)  # let the editor scroll and paint the selection
+        line = page.evaluate(_SHOW_SETTING_JS, SCRIPT_SETTING)
+    page.wait_for_timeout(500)  # let the editor scroll and repaint
     log_step("%s opened in the editor in session %s: %s", posixpath.basename(SCRIPT_PATH), session_name, line)
     save_screenshot(page, "script_opened_%s.png" % session_name, always=True)
+    close_editor_tabs(page, session_name)
+
+
+def close_editor_tabs(page, session_name):
+    """After step 7's screenshot: close every tab in the editor (the script
+    and any file left open by an earlier run, without saving), so the left
+    side of the IDE shows only the console, and screenshot it
+    (editor_tabs_closed_<session>.png). Raises if a tab is still open."""
+    close_all_editor_files(page, session_name)
+    deadline = time.time() + CLOSE_TABS_TIMEOUT_S
+    while page.evaluate(_VISIBLE_SOURCE_EDITORS_JS):
+        if time.time() > deadline:
+            raise RuntimeError("%d editor tab(s) still open after closing all"
+                               % page.evaluate(_VISIBLE_SOURCE_EDITORS_JS))
+        page.wait_for_timeout(500)
+    page.wait_for_timeout(1000)  # let the console grow into the source pane's space
+    log_step("All editor tabs closed in session %s: only the console is on the left", session_name)
+    save_screenshot(page, "editor_tabs_closed_%s.png" % session_name, always=True)
 
 
 def test_mrgsolve_single_session_167(browser_name, browser_type_launch_args, browser_context_args):
