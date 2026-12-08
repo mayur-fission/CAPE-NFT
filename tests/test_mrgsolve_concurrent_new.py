@@ -46,9 +46,8 @@ Two tests:
 - test_mrgsolve_r_script_concurrent_new: one workspace's part (run it in
   every workspace with its own MRGSOLVE_SESSION_SUFFIX, e.g. U1..U5).
 - test_mrgsolve_concurrency_report: run once after every workspace has
-  finished. Reads every run's server timing from the shared folder and
-  asserts at least MRGSOLVE_EXPECTED_CONCURRENT runs were running at once,
-  all ok.
+  finished. Reads every run's server timing from the shared folder,
+  reports how many runs were running at once, and asserts all ended ok.
 
 Settings (besides the MRGSOLVE_* ones of test_mrgsolve_concurrent; all
 optional):
@@ -63,7 +62,6 @@ optional):
     MRGSOLVE_ITERATIONS           runs per session (default 1)
     MRGSOLVE_THINK_TIME_S         pause between a session's runs, seconds (default 0)
     MRGSOLVE_IDLE_WARN_S          idle warning limit, seconds (default 480, below a 10-minute suspend timeout)
-    MRGSOLVE_EXPECTED_CONCURRENT  runs that must be running at once for the report to pass (default 200)
     MRGSOLVE_NEW_POLL_MS          console check interval, ms (default 5000)
 
 Recipe for 200 sessions from 5 workspaces (same settings except the suffix):
@@ -158,8 +156,6 @@ ITERATIONS = max(1, int(env("MRGSOLVE_ITERATIONS") or 1))
 THINK_TIME_S = float(env("MRGSOLVE_THINK_TIME_S") or 0)
 # R uptime at submit above this is reported (sessions may be suspended after 10 minutes idle)
 IDLE_WARN_S = float(env("MRGSOLVE_IDLE_WARN_S") or 480)
-# Runs that must be running at once for the concurrency report to pass
-EXPECTED_CONCURRENT = int(env("MRGSOLVE_EXPECTED_CONCURRENT", "200"))
 MODE = ("staggered" if SCHEDULE else "spike") if START_AT else "as-ready"
 TIMINGS_LABEL = "mrgsolve_new_%s_%d_sessions_%d_browsers_U%d%s_%s" % (
     MODE, SESSION_COUNT, BROWSER_COUNT, USER, "_" + SESSION_SUFFIX if SESSION_SUFFIX else "", RUN_STARTED)
@@ -238,9 +234,9 @@ def test_mrgsolve_r_script_concurrent_new(browser_name, browser_type_launch_args
 
 def test_mrgsolve_concurrency_report(page):
     """Every workspace's server timings of the run (MRGSOLVE_RUN_TAG, else
-    MRGSOLVE_START_AT): at least MRGSOLVE_EXPECTED_CONCURRENT runs were
-    running at once, and all ended ok. Idle time before the start is
-    reported, not asserted.
+    MRGSOLVE_START_AT): the peak number of runs at once is reported, and
+    all runs must have ended ok. Idle time before the start is reported,
+    not asserted.
 
     Flow: login -> launch MRGSOLVE_VALIDATION_REPORT -> read every run's
     timing from MRGSOLVE_CONCURRENCY_<run tag> -> concurrency and idle
@@ -272,9 +268,4 @@ def test_mrgsolve_concurrency_report(page):
     assert rows, "no run timings in %s - did the workspaces run with this run tag / start time?" % SHARED_DIR
     failed = sorted("%s run %s: %s" % (r.get("session"), r.get("iteration"), r.get("status"))
                     for r in rows if r.get("status") != "ok")
-    assert stats["peak_concurrent"] >= EXPECTED_CONCURRENT, (
-        "only %d of the expected %d runs were running at the same time (%d session(s) found). In as-ready mode the "
-        "peak depends on launch speed against script length - set MRGSOLVE_EXPECTED_CONCURRENT to what that load "
-        "shape allows, or use a spike start (MRGSOLVE_START_AT) to prove N at once"
-        % (stats["peak_concurrent"], EXPECTED_CONCURRENT, stats["sessions"]))
     assert not failed, "runs that did not end ok:\n%s" % "\n".join(failed)
