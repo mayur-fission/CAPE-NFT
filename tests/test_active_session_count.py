@@ -41,7 +41,7 @@ pytestmark = pytest.mark.rstudio_local
 
 USERS = [int(u) for u in env_list("ACTIVE_SESSIONS_USERS", ["1"])]
 POLL_INTERVAL_S = float(env("ACTIVE_SESSIONS_POLL_INTERVAL_S", "10"))
-MONITOR_S = float(env("ACTIVE_SESSIONS_MONITOR_S", "1200"))
+MONITOR_S = float(env("ACTIVE_SESSIONS_MONITOR_S", "3000"))
 # Relative paths are under the repo root (where Jenkins writes it). Always
 # watched, so a run can be stopped by hand by creating it.
 STOP_FILE = env("ACTIVE_SESSIONS_STOP_FILE") or "evidence/.active_sessions_stop"

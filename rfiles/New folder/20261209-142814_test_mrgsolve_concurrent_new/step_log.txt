@@ -1,0 +1,450 @@
+14:28:16 | Spike mode: the scripts start at 2026-12-09 14:40:00.000 on the server clock (in 704s)
+14:28:16 | Staggered start: one session every 1.00s run-wide (workspace 1 of 1, 35 session(s) each); this workspace's sessions start 2026-12-09 14:40:00.000 .. 2026-12-09 14:40:34.000
+14:28:16 | 1 run(s) per session; timings shared in /cape/CAPE_2026_12_0009/MRGSOLVE_CONCURRENCY_1796807400
+14:28:16 | Starting mrgsolve_new_staggered_35_sessions_7_browsers_U1_MK_20261209-142815: R script mrgsolve_wrapper.R in 35 session(s) over 7 browser(s), as user 1
+14:28:18 | browser B1 | Browser B1 started (chromium)
+14:28:21 | browser B1 | Logging in to Posit Workbench as mkuma289
+14:28:27 | browser B1 | Login successful: mkuma289 is signed in to Posit Workbench
+14:28:33 | browser B1 | No leftover sessions from an earlier run to quit
+14:28:35 | browser B1 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S1 (1 of 5)
+14:28:48 | browser B1 | RStudio session MRGSOLVE_VALIDATION_MK_S1 created successfully: IDE opened in 7.09s, console ready 1.25s later
+14:28:48 | browser B1 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S2 (2 of 5)
+14:28:49 | browser B2 | Browser B2 started (chromium)
+14:28:51 | browser B2 | Logging in to Posit Workbench as mkuma289
+14:28:57 | browser B2 | Login successful: mkuma289 is signed in to Posit Workbench
+14:29:02 | browser B1 | RStudio session MRGSOLVE_VALIDATION_MK_S2 created successfully: IDE opened in 6.71s, console ready 1.31s later
+14:29:02 | browser B1 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S3 (3 of 5)
+14:29:03 | browser B2 | No leftover sessions from an earlier run to quit
+14:29:06 | browser B2 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S6 (1 of 5)
+14:29:14 | browser B1 | RStudio session MRGSOLVE_VALIDATION_MK_S3 created successfully: IDE opened in 6.46s, console ready 1.82s later
+14:29:14 | browser B1 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S4 (4 of 5)
+14:29:18 | browser B3 | Browser B3 started (chromium)
+14:29:21 | browser B3 | Logging in to Posit Workbench as mkuma289
+14:29:27 | browser B3 | Login successful: mkuma289 is signed in to Posit Workbench
+14:29:28 | browser B1 | RStudio session MRGSOLVE_VALIDATION_MK_S4 created successfully: IDE opened in 6.98s, console ready 1.45s later
+14:29:28 | browser B1 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S5 (5 of 5)
+14:29:30 | browser B2 | RStudio session MRGSOLVE_VALIDATION_MK_S6 created successfully: IDE opened in 17.46s, console ready 1.42s later
+14:29:30 | browser B2 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S7 (2 of 5)
+14:29:34 | browser B3 | No leftover sessions from an earlier run to quit
+14:29:37 | browser B3 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S11 (1 of 5)
+14:29:43 | browser B1 | RStudio session MRGSOLVE_VALIDATION_MK_S5 created successfully: IDE opened in 8.60s, console ready 1.86s later
+14:29:44 | browser B2 | RStudio session MRGSOLVE_VALIDATION_MK_S7 created successfully: IDE opened in 7.83s, console ready 1.40s later
+14:29:44 | browser B2 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S8 (3 of 5)
+14:29:44 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S1
+14:29:46 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S2
+14:29:48 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S3
+14:29:49 | browser B4 | Browser B4 started (chromium)
+14:29:51 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S4
+14:29:53 | browser B3 | RStudio session MRGSOLVE_VALIDATION_MK_S11 created successfully: IDE opened in 8.16s, console ready 1.90s later
+14:29:53 | browser B3 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S12 (2 of 5)
+14:29:53 | browser B4 | Logging in to Posit Workbench as mkuma289
+14:29:53 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S5
+14:29:56 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_1 in session MRGSOLVE_VALIDATION_MK_S1 (the script's output goes here)
+14:29:58 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_2 in session MRGSOLVE_VALIDATION_MK_S2 (the script's output goes here)
+14:29:58 | browser B4 | Login successful: mkuma289 is signed in to Posit Workbench
+14:29:59 | browser B2 | RStudio session MRGSOLVE_VALIDATION_MK_S8 created successfully: IDE opened in 7.39s, console ready 1.64s later
+14:29:59 | browser B2 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S9 (4 of 5)
+14:30:03 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_3 in session MRGSOLVE_VALIDATION_MK_S3 (the script's output goes here)
+14:30:05 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_4 in session MRGSOLVE_VALIDATION_MK_S4 (the script's output goes here)
+14:30:07 | browser B3 | RStudio session MRGSOLVE_VALIDATION_MK_S12 created successfully: IDE opened in 7.84s, console ready 1.48s later
+14:30:07 | browser B3 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S13 (3 of 5)
+14:30:08 | browser B4 | No leftover sessions from an earlier run to quit
+14:30:08 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_5 in session MRGSOLVE_VALIDATION_MK_S5 (the script's output goes here)
+14:30:11 | browser B4 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S16 (1 of 5)
+14:30:14 | browser B2 | RStudio session MRGSOLVE_VALIDATION_MK_S9 created successfully: IDE opened in 7.79s, console ready 1.68s later
+14:30:14 | browser B2 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S10 (5 of 5)
+14:30:15 | browser B1 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_1/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S1 (R up 94.6s, pid 3534547)
+14:30:20 | browser B5 | Browser B5 started (chromium)
+14:30:26 | browser B5 | Logging in to Posit Workbench as mkuma289
+14:30:27 | browser B3 | RStudio session MRGSOLVE_VALIDATION_MK_S13 created successfully: IDE opened in 10.51s, console ready 2.45s later
+14:30:27 | browser B3 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S14 (4 of 5)
+14:30:30 | browser B4 | RStudio session MRGSOLVE_VALIDATION_MK_S16 created successfully: IDE opened in 9.31s, console ready 2.75s later
+14:30:30 | browser B4 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S17 (2 of 5)
+14:30:30 | browser B2 | RStudio session MRGSOLVE_VALIDATION_MK_S10 created successfully: IDE opened in 7.04s, console ready 2.45s later
+14:30:32 | browser B5 | Login successful: mkuma289 is signed in to Posit Workbench
+14:30:32 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S6
+14:30:33 | browser B1 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_2/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S2 (R up 99.1s, pid 3535500)
+14:30:34 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S7
+14:30:35 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S8
+14:30:36 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S9
+14:30:38 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S10
+14:30:39 | browser B5 | No leftover sessions from an earlier run to quit
+14:30:42 | browser B5 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S21 (1 of 5)
+14:30:44 | browser B1 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_3/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S3 (R up 98.1s, pid 3538207)
+14:30:45 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_6 in session MRGSOLVE_VALIDATION_MK_S6 (the script's output goes here)
+14:30:46 | browser B3 | RStudio session MRGSOLVE_VALIDATION_MK_S14 created successfully: IDE opened in 9.49s, console ready 1.91s later
+14:30:46 | browser B3 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S15 (5 of 5)
+14:30:46 | browser B4 | RStudio session MRGSOLVE_VALIDATION_MK_S17 created successfully: IDE opened in 8.61s, console ready 2.04s later
+14:30:46 | browser B4 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S18 (3 of 5)
+14:30:49 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_7 in session MRGSOLVE_VALIDATION_MK_S7 (the script's output goes here)
+14:30:50 | browser B6 | Browser B6 started (chromium)
+14:30:55 | browser B6 | Logging in to Posit Workbench as mkuma289
+14:30:59 | browser B5 | RStudio session MRGSOLVE_VALIDATION_MK_S21 created successfully: IDE opened in 7.65s, console ready 2.10s later
+14:30:59 | browser B5 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S22 (2 of 5)
+14:31:02 | browser B6 | Login successful: mkuma289 is signed in to Posit Workbench
+14:31:02 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_8 in session MRGSOLVE_VALIDATION_MK_S8 (the script's output goes here)
+14:31:04 | browser B4 | RStudio session MRGSOLVE_VALIDATION_MK_S18 created successfully: IDE opened in 7.62s, console ready 2.34s later
+14:31:04 | browser B4 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S19 (4 of 5)
+14:31:04 | browser B3 | RStudio session MRGSOLVE_VALIDATION_MK_S15 created successfully: IDE opened in 8.88s, console ready 2.12s later
+14:31:04 | browser B1 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_4/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S4 (R up 105.4s, pid 3539228)
+14:31:07 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S11
+14:31:07 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_9 in session MRGSOLVE_VALIDATION_MK_S9 (the script's output goes here)
+14:31:10 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S12
+14:31:11 | browser B2 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_10 in session MRGSOLVE_VALIDATION_MK_S10 (the script's output goes here)
+14:31:14 | browser B6 | No leftover sessions from an earlier run to quit
+14:31:14 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S13
+14:31:14 | browser B1 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_5/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S5 (R up 101.1s, pid 3539745)
+14:31:14 | browser B1 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:31:16 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S14
+14:31:17 | browser B5 | RStudio session MRGSOLVE_VALIDATION_MK_S22 created successfully: IDE opened in 7.63s, console ready 1.99s later
+14:31:17 | browser B5 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S23 (3 of 5)
+14:31:17 | browser B1 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S1
+14:31:17 | browser B6 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S26 (1 of 5)
+14:31:18 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S15
+14:31:19 | browser B4 | RStudio session MRGSOLVE_VALIDATION_MK_S19 created successfully: IDE opened in 6.71s, console ready 1.78s later
+14:31:19 | browser B4 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S20 (5 of 5)
+14:31:20 | browser B7 | Browser B7 started (chromium)
+14:31:24 | browser B7 | Logging in to Posit Workbench as mkuma289
+14:31:26 | browser B1 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S2
+14:31:27 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_11 in session MRGSOLVE_VALIDATION_MK_S11 (the script's output goes here)
+14:31:32 | browser B7 | Login successful: mkuma289 is signed in to Posit Workbench
+14:31:35 | browser B1 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S3
+14:31:37 | browser B6 | RStudio session MRGSOLVE_VALIDATION_MK_S26 created successfully: IDE opened in 8.66s, console ready 2.37s later
+14:31:37 | browser B6 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S27 (2 of 5)
+14:31:38 | browser B5 | RStudio session MRGSOLVE_VALIDATION_MK_S23 created successfully: IDE opened in 8.60s, console ready 3.86s later
+14:31:38 | browser B5 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S24 (4 of 5)
+14:31:39 | browser B4 | RStudio session MRGSOLVE_VALIDATION_MK_S20 created successfully: IDE opened in 8.43s, console ready 2.87s later
+14:31:39 | browser B2 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_6/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S6 (R up 148.4s, pid 3538640)
+14:31:40 | browser B7 | No leftover sessions from an earlier run to quit
+14:31:40 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_12 in session MRGSOLVE_VALIDATION_MK_S12 (the script's output goes here)
+14:31:43 | browser B7 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S31 (1 of 5)
+14:31:44 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S16
+14:31:45 | browser B1 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S4
+14:31:48 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S17
+14:31:51 | browser B1 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S5
+14:31:57 | browser B6 | RStudio session MRGSOLVE_VALIDATION_MK_S27 created successfully: IDE opened in 8.66s, console ready 2.20s later
+14:31:57 | browser B6 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S28 (3 of 5)
+14:31:58 | browser B5 | RStudio session MRGSOLVE_VALIDATION_MK_S24 created successfully: IDE opened in 8.44s, console ready 3.35s later
+14:31:58 | browser B5 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S25 (5 of 5)
+14:31:58 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_13 in session MRGSOLVE_VALIDATION_MK_S13 (the script's output goes here)
+14:32:01 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S18
+14:32:02 | browser B7 | RStudio session MRGSOLVE_VALIDATION_MK_S31 created successfully: IDE opened in 8.16s, console ready 2.04s later
+14:32:02 | browser B7 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S32 (2 of 5)
+14:32:05 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S19
+14:32:06 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_14 in session MRGSOLVE_VALIDATION_MK_S14 (the script's output goes here)
+14:32:07 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S20
+14:32:11 | browser B3 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_15 in session MRGSOLVE_VALIDATION_MK_S15 (the script's output goes here)
+14:32:15 | browser B6 | RStudio session MRGSOLVE_VALIDATION_MK_S28 created successfully: IDE opened in 7.08s, console ready 2.26s later
+14:32:15 | browser B6 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S29 (4 of 5)
+14:32:15 | browser B2 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_7/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S7 (R up 160.6s, pid 3540320)
+14:32:17 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_16 in session MRGSOLVE_VALIDATION_MK_S16 (the script's output goes here)
+14:32:18 | browser B5 | RStudio session MRGSOLVE_VALIDATION_MK_S25 created successfully: IDE opened in 8.80s, console ready 2.64s later
+14:32:20 | browser B7 | RStudio session MRGSOLVE_VALIDATION_MK_S32 created successfully: IDE opened in 7.34s, console ready 1.97s later
+14:32:20 | browser B7 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S33 (3 of 5)
+14:32:21 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S21
+14:32:23 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_17 in session MRGSOLVE_VALIDATION_MK_S17 (the script's output goes here)
+14:32:25 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S22
+14:32:27 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S23
+14:32:27 | browser B3 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_11/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S11 (R up 164.7s, pid 3540657)
+14:32:27 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_18 in session MRGSOLVE_VALIDATION_MK_S18 (the script's output goes here)
+14:32:28 | browser B2 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_8/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S8 (R up 158.8s, pid 3541095)
+14:32:29 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S24
+14:32:30 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S25
+14:32:32 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_19 in session MRGSOLVE_VALIDATION_MK_S19 (the script's output goes here)
+14:32:33 | browser B6 | RStudio session MRGSOLVE_VALIDATION_MK_S29 created successfully: IDE opened in 9.31s, console ready 1.81s later
+14:32:33 | browser B6 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S30 (5 of 5)
+14:32:36 | browser B4 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_20 in session MRGSOLVE_VALIDATION_MK_S20 (the script's output goes here)
+14:32:36 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_21 in session MRGSOLVE_VALIDATION_MK_S21 (the script's output goes here)
+14:32:39 | browser B7 | RStudio session MRGSOLVE_VALIDATION_MK_S33 created successfully: IDE opened in 9.79s, console ready 1.89s later
+14:32:39 | browser B7 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S34 (4 of 5)
+14:32:41 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_22 in session MRGSOLVE_VALIDATION_MK_S22 (the script's output goes here)
+14:32:42 | browser B3 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_12/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S12 (R up 163.7s, pid 3541596)
+14:32:43 | browser B2 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_9/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S9 (R up 158.2s, pid 3543242)
+14:32:46 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_23 in session MRGSOLVE_VALIDATION_MK_S23 (the script's output goes here)
+14:32:51 | browser B4 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_16/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S16 (R up 153.9s, pid 3546860)
+14:32:52 | browser B2 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_10/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S10 (R up 152.4s, pid 3547290)
+14:32:52 | browser B2 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:32:53 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_24 in session MRGSOLVE_VALIDATION_MK_S24 (the script's output goes here)
+14:32:54 | browser B6 | RStudio session MRGSOLVE_VALIDATION_MK_S30 created successfully: IDE opened in 9.97s, console ready 2.41s later
+14:32:54 | browser B2 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S6
+14:32:56 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S26
+14:32:56 | browser B3 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_13/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S13 (R up 162.0s, pid 3546627)
+14:32:56 | browser B7 | RStudio session MRGSOLVE_VALIDATION_MK_S34 created successfully: IDE opened in 7.55s, console ready 1.87s later
+14:32:56 | browser B7 | Creating RStudio session MRGSOLVE_VALIDATION_MK_S35 (5 of 5)
+14:32:57 | browser B5 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_25 in session MRGSOLVE_VALIDATION_MK_S25 (the script's output goes here)
+14:32:58 | browser B2 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S7
+14:32:58 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S27
+14:32:59 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S28
+14:33:01 | browser B4 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_17/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S17 (R up 145.6s, pid 3547866)
+14:33:01 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S29
+14:33:02 | browser B2 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S8
+14:33:03 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S30
+14:33:06 | browser B3 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_14/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S14 (R up 152.2s, pid 3547649)
+14:33:06 | browser B2 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S9
+14:33:07 | browser B5 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_21/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S21 (R up 138.4s, pid 3548379)
+14:33:07 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_26 in session MRGSOLVE_VALIDATION_MK_S26 (the script's output goes here)
+14:33:11 | browser B2 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S10
+14:33:13 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_27 in session MRGSOLVE_VALIDATION_MK_S27 (the script's output goes here)
+14:33:15 | browser B4 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_18/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S18 (R up 141.3s, pid 3548795)
+14:33:15 | browser B7 | RStudio session MRGSOLVE_VALIDATION_MK_S35 created successfully: IDE opened in 7.98s, console ready 2.41s later
+14:33:15 | browser B3 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_15/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S15 (R up 142.4s, pid 3548595)
+14:33:15 | browser B3 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:33:16 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S31
+14:33:17 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_28 in session MRGSOLVE_VALIDATION_MK_S28 (the script's output goes here)
+14:33:17 | browser B3 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S11
+14:33:18 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S32
+14:33:20 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S33
+14:33:20 | browser B5 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_22/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S22 (R up 134.2s, pid 3549526)
+14:33:20 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_29 in session MRGSOLVE_VALIDATION_MK_S29 (the script's output goes here)
+14:33:22 | browser B3 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S12
+14:33:22 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S34
+14:33:23 | browser B6 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_30 in session MRGSOLVE_VALIDATION_MK_S30 (the script's output goes here)
+14:33:24 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/ in session MRGSOLVE_VALIDATION_MK_S35
+14:33:25 | browser B4 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_19/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S19 (R up 134.6s, pid 3549853)
+14:33:27 | browser B3 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S13
+14:33:28 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_31 in session MRGSOLVE_VALIDATION_MK_S31 (the script's output goes here)
+14:33:32 | browser B3 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S14
+14:33:33 | browser B5 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_23/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S23 (R up 128.0s, pid 3550318)
+14:33:33 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_32 in session MRGSOLVE_VALIDATION_MK_S32 (the script's output goes here)
+14:33:34 | browser B4 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_20/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S20 (R up 127.7s, pid 3550541)
+14:33:34 | browser B4 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:33:34 | browser B6 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_26/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S26 (R up 129.7s, pid 3550137)
+14:33:36 | browser B4 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S16
+14:33:36 | browser B3 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S15
+14:33:37 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_33 in session MRGSOLVE_VALIDATION_MK_S33 (the script's output goes here)
+14:33:40 | browser B4 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S17
+14:33:41 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_34 in session MRGSOLVE_VALIDATION_MK_S34 (the script's output goes here)
+14:33:44 | browser B7 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_35 in session MRGSOLVE_VALIDATION_MK_S35 (the script's output goes here)
+14:33:44 | browser B5 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_24/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S24 (R up 118.8s, pid 3551047)
+14:33:45 | browser B4 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S18
+14:33:45 | browser B6 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_27/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S27 (R up 120.6s, pid 3550864)
+14:33:48 | browser B4 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S19
+14:33:52 | browser B4 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S20
+14:33:53 | browser B5 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_25/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S25 (R up 107.4s, pid 3552097)
+14:33:53 | browser B5 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:33:53 | browser B7 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_31/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S31 (R up 122.7s, pid 3551367)
+14:33:54 | browser B6 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_28/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S28 (R up 110.7s, pid 3551886)
+14:33:55 | browser B5 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S21
+14:33:57 | browser B5 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S22
+14:33:59 | browser B7 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_32/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S32 (R up 109.5s, pid 3552312)
+14:34:00 | browser B5 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S23
+14:34:00 | browser B6 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_29/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S29 (R up 99.0s, pid 3552565)
+14:34:03 | browser B5 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S24
+14:34:07 | browser B7 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_33/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S33 (R up 99.3s, pid 3552914)
+14:34:07 | browser B5 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S25
+14:34:08 | browser B6 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_30/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S30 (R up 87.8s, pid 3553179)
+14:34:08 | browser B6 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:34:09 | browser B6 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S26
+14:34:12 | browser B6 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S27
+14:34:12 | browser B7 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_34/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S34 (R up 85.2s, pid 3553470)
+14:34:14 | browser B6 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S28
+14:34:16 | browser B6 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S29
+14:34:18 | browser B7 | Wrapper /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_MK_35_20261209-142815/SESSION_35/mrgsolve_wrapper.R written for session MRGSOLVE_VALIDATION_MK_S35 (R up 74.2s, pid 3553974)
+14:34:18 | browser B7 | All 5 session(s) of this browser are ready - starting the R script mrgsolve_wrapper.R in them now
+14:34:18 | browser B6 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S30
+14:34:19 | browser B7 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S31
+14:34:21 | browser B7 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S32
+14:34:23 | browser B7 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S33
+14:34:25 | browser B7 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S34
+14:34:28 | browser B7 | R script mrgsolve_wrapper.R started execution in session MRGSOLVE_VALIDATION_MK_S35
+14:40:05 | browser B1 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S1 (start banner after 528.3s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S1.png
+14:40:07 | browser B1 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S2 (start banner after 521.1s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S2.png
+14:40:07 | browser B1 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S3 (start banner after 511.7s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S3.png
+14:40:08 | browser B1 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S4 (start banner after 502.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S4.png
+14:40:08 | browser B1 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S5 (start banner after 497.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S5.png
+14:40:10 | browser B2 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S6 (start banner after 435.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S6.png
+14:40:11 | browser B2 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S7 (start banner after 432.8s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S7.png
+14:40:11 | browser B2 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S8 (start banner after 429.0s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S8.png
+14:40:14 | browser B2 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S9 (start banner after 427.3s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S9.png
+14:40:15 | browser B2 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S10 (start banner after 423.8s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S10.png
+14:40:15 | browser B3 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S11 (start banner after 417.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S11.png
+14:40:16 | browser B3 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S12 (start banner after 414.3s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S12.png
+14:40:17 | browser B4 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S16 (start banner after 401.2s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S16.png
+14:40:18 | browser B3 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S13 (start banner after 410.8s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S13.png
+14:40:18 | browser B4 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S17 (start banner after 397.6s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S17.png
+14:40:19 | browser B3 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S14 (start banner after 406.2s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S14.png
+14:40:20 | browser B3 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S15 (start banner after 403.6s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S15.png
+14:40:21 | browser B4 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S18 (start banner after 395.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S18.png
+14:40:22 | browser B4 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S19 (start banner after 393.4s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S19.png
+14:40:22 | browser B5 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S21 (start banner after 387.6s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S21.png
+14:40:23 | browser B4 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S20 (start banner after 390.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S20.png
+14:40:28 | browser B5 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S22 (start banner after 391.1s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S22.png
+14:40:29 | browser B5 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S23 (start banner after 389.0s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S23.png
+14:40:30 | browser B5 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S24 (start banner after 386.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S24.png
+14:40:31 | browser B5 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S25 (start banner after 384.4s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S25.png
+14:40:32 | browser B6 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S26 (start banner after 382.5s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S26.png
+14:40:32 | browser B6 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S27 (start banner after 380.3s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S27.png
+14:40:33 | browser B6 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S28 (start banner after 378.7s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S28.png
+14:40:34 | browser B6 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S29 (start banner after 377.7s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S29.png
+14:40:35 | browser B6 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S30 (start banner after 376.4s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S30.png
+14:40:37 | browser B7 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S31 (start banner after 377.8s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S31.png
+14:40:38 | browser B7 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S32 (start banner after 376.9s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S32.png
+14:40:40 | browser B7 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S33 (start banner after 377.1s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S33.png
+14:40:42 | browser B7 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S34 (start banner after 377.5s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S34.png
+14:40:46 | browser B7 | R script started successfully in session MRGSOLVE_VALIDATION_MK_S35 (start banner after 378.4s) - screenshot script_started_MRGSOLVE_VALIDATION_MK_S35.png
+15:00:10 | browser B1 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S3 in 1714.52s
+15:00:16 | browser B3 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S13 in 1608.73s
+15:00:16 | browser B3 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S14 in 1603.06s
+15:00:16 | browser B2 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S6 in 1641.54s
+15:00:16 | browser B2 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S7 in 1637.89s
+15:00:16 | browser B2 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S10 in 1624.86s
+15:00:20 | browser B4 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S16 in 1603.74s
+15:00:20 | browser B1 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S1 in 1742.81s
+15:00:20 | browser B1 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S4 in 1714.72s
+15:00:20 | browser B1 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S5 in 1709.28s
+15:00:21 | browser B3 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S11 in 1623.25s
+15:00:21 | browser B3 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S12 in 1618.34s
+15:00:21 | browser B3 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S15 in 1604.47s
+15:00:21 | browser B2 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S8 in 1638.27s
+15:00:21 | browser B2 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S9 in 1634.52s
+15:00:22 | browser B3 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S13: started 2026-12-09 14:40:12.093, ended 2026-12-09 15:00:15.671, 1203.58s, ok, 0.09s after its scheduled start
+15:00:22 | browser B3 | Server timing of session MRGSOLVE_VALIDATION_MK_S13: 1 run(s), 1203.58s from first start to last end, on AWSAGXNVAL004F (pid 3546627)
+15:00:23 | browser B2 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S6: started 2026-12-09 14:40:05.040, ended 2026-12-09 15:00:15.259, 1210.22s, ok, 0.04s after its scheduled start
+15:00:23 | browser B2 | Server timing of session MRGSOLVE_VALIDATION_MK_S6: 1 run(s), 1210.22s from first start to last end, on AWSAGXNVAL004F (pid 3538640)
+15:00:24 | browser B3 | Run summary mrgsolve_run_summary_PID_3546627_20261209_041013.csv read in session MRGSOLVE_VALIDATION_MK_S13
+15:00:25 | browser B1 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S2 in 1739.29s
+15:00:25 | browser B2 | Run summary mrgsolve_run_summary_PID_3538640_20261209_041006.csv read in session MRGSOLVE_VALIDATION_MK_S6
+15:00:26 | browser B3 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S14: started 2026-12-09 14:40:13.141, ended 2026-12-09 15:00:15.294, 1202.15s, ok, 0.14s after its scheduled start
+15:00:26 | browser B3 | Server timing of session MRGSOLVE_VALIDATION_MK_S14: 1 run(s), 1202.15s from first start to last end, on AWSAGXNVAL004F (pid 3547649)
+15:00:27 | browser B1 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S3: started 2026-12-09 14:40:02.003, ended 2026-12-09 15:00:07.973, 1205.97s, ok, 0.00s after its scheduled start
+15:00:27 | browser B1 | Server timing of session MRGSOLVE_VALIDATION_MK_S3: 1 run(s), 1205.97s from first start to last end, on AWSAGXNVAL004F (pid 3538207)
+15:00:28 | browser B2 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S7: started 2026-12-09 14:40:06.103, ended 2026-12-09 15:00:15.652, 1209.55s, ok, 0.10s after its scheduled start
+15:00:28 | browser B2 | Server timing of session MRGSOLVE_VALIDATION_MK_S7: 1 run(s), 1209.55s from first start to last end, on AWSAGXNVAL004F (pid 3540320)
+15:00:28 | browser B3 | Run summary mrgsolve_run_summary_PID_3547649_20261209_041014.csv read in session MRGSOLVE_VALIDATION_MK_S14
+15:00:29 | browser B1 | Run summary mrgsolve_run_summary_PID_3538207_20261209_041003.csv read in session MRGSOLVE_VALIDATION_MK_S3
+15:00:30 | browser B4 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S17 in 1609.37s
+15:00:30 | browser B4 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S18 in 1604.59s
+15:00:30 | browser B4 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S19 in 1601.43s
+15:00:30 | browser B4 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S20 in 1597.36s
+15:00:30 | browser B2 | Run summary mrgsolve_run_summary_PID_3540320_20261209_041007.csv read in session MRGSOLVE_VALIDATION_MK_S7
+15:00:30 | browser B6 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S26 in 1581.08s
+15:00:30 | browser B6 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S27 in 1578.48s
+15:00:30 | browser B3 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S11: started 2026-12-09 14:40:10.163, ended 2026-12-09 15:00:16.361, 1206.20s, ok, 0.16s after its scheduled start
+15:00:30 | browser B3 | Server timing of session MRGSOLVE_VALIDATION_MK_S11: 1 run(s), 1206.20s from first start to last end, on AWSAGXNVAL004F (pid 3540657)
+15:00:31 | browser B2 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S10: started 2026-12-09 14:40:09.131, ended 2026-12-09 15:00:12.495, 1203.36s, ok, 0.13s after its scheduled start
+15:00:31 | browser B2 | Server timing of session MRGSOLVE_VALIDATION_MK_S10: 1 run(s), 1203.36s from first start to last end, on AWSAGXNVAL004F (pid 3547290)
+15:00:31 | browser B1 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S1: started 2026-12-09 14:40:00.022, ended 2026-12-09 15:00:15.204, 1215.18s, ok, 0.02s after its scheduled start
+15:00:31 | browser B1 | Server timing of session MRGSOLVE_VALIDATION_MK_S1: 1 run(s), 1215.18s from first start to last end, on AWSAGXNVAL004F (pid 3534547)
+15:00:32 | browser B5 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S21 in 1597.51s
+15:00:32 | browser B5 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S22 in 1595.30s
+15:00:32 | browser B5 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S23 in 1591.89s
+15:00:32 | browser B5 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S25 in 1585.28s
+15:00:33 | browser B3 | Run summary mrgsolve_run_summary_PID_3540657_20261209_041011.csv read in session MRGSOLVE_VALIDATION_MK_S11
+15:00:34 | browser B1 | Run summary mrgsolve_run_summary_PID_3534547_20261209_041001.csv read in session MRGSOLVE_VALIDATION_MK_S1
+15:00:34 | browser B2 | Run summary mrgsolve_run_summary_PID_3547290_20261209_041010.csv read in session MRGSOLVE_VALIDATION_MK_S10
+15:00:34 | browser B4 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S16: started 2026-12-09 14:40:15.051, ended 2026-12-09 15:00:19.400, 1204.35s, ok, 0.05s after its scheduled start
+15:00:34 | browser B4 | Server timing of session MRGSOLVE_VALIDATION_MK_S16: 1 run(s), 1204.35s from first start to last end, on AWSAGXNVAL004F (pid 3546860)
+15:00:35 | browser B6 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S29 in 1579.29s
+15:00:35 | browser B6 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S30 in 1576.89s
+15:00:36 | browser B1 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S4: started 2026-12-09 14:40:03.146, ended 2026-12-09 15:00:18.980, 1215.83s, ok, 0.15s after its scheduled start
+15:00:36 | browser B1 | Server timing of session MRGSOLVE_VALIDATION_MK_S4: 1 run(s), 1215.83s from first start to last end, on AWSAGXNVAL004F (pid 3539228)
+15:00:36 | browser B4 | Run summary mrgsolve_run_summary_PID_3546860_20261209_041016.csv read in session MRGSOLVE_VALIDATION_MK_S16
+15:00:36 | browser B7 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S31 in 1576.68s
+15:00:36 | browser B7 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S32 in 1574.60s
+15:00:37 | browser B3 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S12: started 2026-12-09 14:40:11.069, ended 2026-12-09 15:00:18.010, 1206.94s, ok, 0.07s after its scheduled start
+15:00:37 | browser B3 | Server timing of session MRGSOLVE_VALIDATION_MK_S12: 1 run(s), 1206.94s from first start to last end, on AWSAGXNVAL004F (pid 3541596)
+15:00:37 | browser B5 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S24 in 1594.22s
+15:00:37 | browser B1 | Run summary mrgsolve_run_summary_PID_3539228_20261209_041004.csv read in session MRGSOLVE_VALIDATION_MK_S4
+15:00:38 | browser B4 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S17: started 2026-12-09 14:40:16.031, ended 2026-12-09 15:00:27.312, 1211.28s, ok, 0.03s after its scheduled start
+15:00:38 | browser B4 | Server timing of session MRGSOLVE_VALIDATION_MK_S17: 1 run(s), 1211.28s from first start to last end, on AWSAGXNVAL004F (pid 3547866)
+15:00:39 | browser B1 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S5: started 2026-12-09 14:40:04.079, ended 2026-12-09 15:00:15.918, 1211.84s, ok, 0.08s after its scheduled start
+15:00:39 | browser B1 | Server timing of session MRGSOLVE_VALIDATION_MK_S5: 1 run(s), 1211.84s from first start to last end, on AWSAGXNVAL004F (pid 3539745)
+15:00:40 | browser B6 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S28 in 1586.30s
+15:00:41 | browser B2 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S8: started 2026-12-09 14:40:07.154, ended 2026-12-09 15:00:20.695, 1213.54s, ok, 0.15s after its scheduled start
+15:00:41 | browser B2 | Server timing of session MRGSOLVE_VALIDATION_MK_S8: 1 run(s), 1213.54s from first start to last end, on AWSAGXNVAL004F (pid 3541095)
+15:00:41 | browser B7 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S33 in 1577.81s
+15:00:41 | browser B7 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S34 in 1576.23s
+15:00:41 | browser B3 | Run summary mrgsolve_run_summary_PID_3541596_20261209_041012.csv read in session MRGSOLVE_VALIDATION_MK_S12
+15:00:42 | browser B5 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S21: started 2026-12-09 14:40:20.039, ended 2026-12-09 15:00:27.794, 1207.75s, ok, 0.04s after its scheduled start
+15:00:42 | browser B5 | Server timing of session MRGSOLVE_VALIDATION_MK_S21: 1 run(s), 1207.75s from first start to last end, on AWSAGXNVAL004F (pid 3548379)
+15:00:43 | browser B1 | Run summary mrgsolve_run_summary_PID_3539745_20261209_041005.csv read in session MRGSOLVE_VALIDATION_MK_S5
+15:00:43 | browser B3 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S15: started 2026-12-09 14:40:14.137, ended 2026-12-09 15:00:20.845, 1206.71s, ok, 0.14s after its scheduled start
+15:00:44 | browser B3 | Server timing of session MRGSOLVE_VALIDATION_MK_S15: 1 run(s), 1206.71s from first start to last end, on AWSAGXNVAL004F (pid 3548595)
+15:00:44 | browser B4 | Run summary mrgsolve_run_summary_PID_3547866_20261209_041017.csv read in session MRGSOLVE_VALIDATION_MK_S17
+15:00:44 | browser B6 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S26: started 2026-12-09 14:40:25.147, ended 2026-12-09 15:00:28.810, 1203.66s, ok, 0.15s after its scheduled start
+15:00:44 | browser B6 | Server timing of session MRGSOLVE_VALIDATION_MK_S26: 1 run(s), 1203.66s from first start to last end, on AWSAGXNVAL004F (pid 3550137)
+15:00:45 | browser B2 | Run summary mrgsolve_run_summary_PID_3541095_20261209_041008.csv read in session MRGSOLVE_VALIDATION_MK_S8
+15:00:45 | browser B5 | Run summary mrgsolve_run_summary_PID_3548379_20261209_041021.csv read in session MRGSOLVE_VALIDATION_MK_S21
+15:00:46 | browser B7 | R script finished execution in session MRGSOLVE_VALIDATION_MK_S35 in 1578.03s
+15:00:46 | browser B3 | Run summary mrgsolve_run_summary_PID_3548595_20261209_041015.csv read in session MRGSOLVE_VALIDATION_MK_S15
+15:00:46 | browser B3 | This browser is done - waiting for the other browsers to finish before cleanup
+15:00:47 | browser B1 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S2: started 2026-12-09 14:40:01.103, ended 2026-12-09 15:00:21.242, 1220.14s, ok, 0.10s after its scheduled start
+15:00:47 | browser B1 | Server timing of session MRGSOLVE_VALIDATION_MK_S2: 1 run(s), 1220.14s from first start to last end, on AWSAGXNVAL004F (pid 3535500)
+15:00:47 | browser B6 | Run summary mrgsolve_run_summary_PID_3550137_20261209_041026.csv read in session MRGSOLVE_VALIDATION_MK_S26
+15:00:48 | browser B4 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S18: started 2026-12-09 14:40:17.192, ended 2026-12-09 15:00:28.190, 1211.00s, ok, 0.19s after its scheduled start
+15:00:48 | browser B4 | Server timing of session MRGSOLVE_VALIDATION_MK_S18: 1 run(s), 1211.00s from first start to last end, on AWSAGXNVAL004F (pid 3548795)
+15:00:49 | browser B5 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S22: started 2026-12-09 14:40:21.036, ended 2026-12-09 15:00:30.795, 1209.76s, ok, 0.04s after its scheduled start
+15:00:49 | browser B5 | Server timing of session MRGSOLVE_VALIDATION_MK_S22: 1 run(s), 1209.76s from first start to last end, on AWSAGXNVAL004F (pid 3549526)
+15:00:49 | browser B1 | Run summary mrgsolve_run_summary_PID_3535500_20261209_041002.csv read in session MRGSOLVE_VALIDATION_MK_S2
+15:00:49 | browser B1 | This browser is done - waiting for the other browsers to finish before cleanup
+15:00:49 | browser B2 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S9: started 2026-12-09 14:40:08.147, ended 2026-12-09 15:00:17.549, 1209.40s, ok, 0.15s after its scheduled start
+15:00:49 | browser B2 | Server timing of session MRGSOLVE_VALIDATION_MK_S9: 1 run(s), 1209.40s from first start to last end, on AWSAGXNVAL004F (pid 3543242)
+15:00:49 | browser B4 | Run summary mrgsolve_run_summary_PID_3548795_20261209_041018.csv read in session MRGSOLVE_VALIDATION_MK_S18
+15:00:51 | browser B6 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S27: started 2026-12-09 14:40:26.166, ended 2026-12-09 15:00:29.921, 1203.76s, ok, 0.17s after its scheduled start
+15:00:51 | browser B6 | Server timing of session MRGSOLVE_VALIDATION_MK_S27: 1 run(s), 1203.76s from first start to last end, on AWSAGXNVAL004F (pid 3550864)
+15:00:51 | browser B5 | Run summary mrgsolve_run_summary_PID_3549526_20261209_041022.csv read in session MRGSOLVE_VALIDATION_MK_S22
+15:00:51 | browser B7 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S31: started 2026-12-09 14:40:30.066, ended 2026-12-09 15:00:35.274, 1205.21s, ok, 0.07s after its scheduled start
+15:00:51 | browser B7 | Server timing of session MRGSOLVE_VALIDATION_MK_S31: 1 run(s), 1205.21s from first start to last end, on AWSAGXNVAL004F (pid 3551367)
+15:00:51 | browser B2 | Run summary mrgsolve_run_summary_PID_3543242_20261209_041009.csv read in session MRGSOLVE_VALIDATION_MK_S9
+15:00:51 | browser B2 | This browser is done - waiting for the other browsers to finish before cleanup
+15:00:53 | browser B7 | Run summary mrgsolve_run_summary_PID_3551367_20261209_041031.csv read in session MRGSOLVE_VALIDATION_MK_S31
+15:00:53 | browser B6 | Run summary mrgsolve_run_summary_PID_3550864_20261209_041027.csv read in session MRGSOLVE_VALIDATION_MK_S27
+15:00:53 | browser B4 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S19: started 2026-12-09 14:40:18.001, ended 2026-12-09 15:00:27.345, 1209.34s, ok, 0.00s after its scheduled start
+15:00:53 | browser B4 | Server timing of session MRGSOLVE_VALIDATION_MK_S19: 1 run(s), 1209.34s from first start to last end, on AWSAGXNVAL004F (pid 3549853)
+15:00:55 | browser B6 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S29: started 2026-12-09 14:40:28.171, ended 2026-12-09 15:00:33.992, 1205.82s, ok, 0.17s after its scheduled start
+15:00:55 | browser B6 | Server timing of session MRGSOLVE_VALIDATION_MK_S29: 1 run(s), 1205.82s from first start to last end, on AWSAGXNVAL004F (pid 3552565)
+15:00:55 | browser B5 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S23: started 2026-12-09 14:40:22.067, ended 2026-12-09 15:00:29.622, 1207.56s, ok, 0.07s after its scheduled start
+15:00:55 | browser B5 | Server timing of session MRGSOLVE_VALIDATION_MK_S23: 1 run(s), 1207.56s from first start to last end, on AWSAGXNVAL004F (pid 3550318)
+15:00:55 | browser B4 | Run summary mrgsolve_run_summary_PID_3549853_20261209_041019.csv read in session MRGSOLVE_VALIDATION_MK_S19
+15:00:56 | browser B7 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S32: started 2026-12-09 14:40:31.167, ended 2026-12-09 15:00:34.493, 1203.33s, ok, 0.17s after its scheduled start
+15:00:56 | browser B7 | Server timing of session MRGSOLVE_VALIDATION_MK_S32: 1 run(s), 1203.33s from first start to last end, on AWSAGXNVAL004F (pid 3552312)
+15:00:57 | browser B4 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S20: started 2026-12-09 14:40:19.091, ended 2026-12-09 15:00:29.721, 1210.63s, ok, 0.09s after its scheduled start
+15:00:57 | browser B4 | Server timing of session MRGSOLVE_VALIDATION_MK_S20: 1 run(s), 1210.63s from first start to last end, on AWSAGXNVAL004F (pid 3550541)
+15:00:58 | browser B6 | Run summary mrgsolve_run_summary_PID_3552565_20261209_041029.csv read in session MRGSOLVE_VALIDATION_MK_S29
+15:00:59 | browser B5 | Run summary mrgsolve_run_summary_PID_3550318_20261209_041023.csv read in session MRGSOLVE_VALIDATION_MK_S23
+15:00:59 | browser B6 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S30: started 2026-12-09 14:40:29.167, ended 2026-12-09 15:00:35.211, 1206.04s, ok, 0.17s after its scheduled start
+15:00:59 | browser B6 | Server timing of session MRGSOLVE_VALIDATION_MK_S30: 1 run(s), 1206.04s from first start to last end, on AWSAGXNVAL004F (pid 3553179)
+15:01:00 | browser B7 | Run summary mrgsolve_run_summary_PID_3552312_20261209_041032.csv read in session MRGSOLVE_VALIDATION_MK_S32
+15:01:00 | browser B4 | Run summary mrgsolve_run_summary_PID_3550541_20261209_041020.csv read in session MRGSOLVE_VALIDATION_MK_S20
+15:01:00 | browser B4 | This browser is done - waiting for the other browsers to finish before cleanup
+15:01:01 | browser B5 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S25: started 2026-12-09 14:40:24.194, ended 2026-12-09 15:00:27.876, 1203.68s, ok, 0.19s after its scheduled start
+15:01:01 | browser B5 | Server timing of session MRGSOLVE_VALIDATION_MK_S25: 1 run(s), 1203.68s from first start to last end, on AWSAGXNVAL004F (pid 3552097)
+15:01:02 | browser B6 | Run summary mrgsolve_run_summary_PID_3553179_20261209_041031.csv read in session MRGSOLVE_VALIDATION_MK_S30
+15:01:04 | browser B6 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S28: started 2026-12-09 14:40:27.168, ended 2026-12-09 15:00:38.263, 1211.10s, ok, 0.17s after its scheduled start
+15:01:04 | browser B6 | Server timing of session MRGSOLVE_VALIDATION_MK_S28: 1 run(s), 1211.10s from first start to last end, on AWSAGXNVAL004F (pid 3551886)
+15:01:04 | browser B5 | Run summary mrgsolve_run_summary_PID_3552097_20261209_041025.csv read in session MRGSOLVE_VALIDATION_MK_S25
+15:01:04 | browser B7 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S33: started 2026-12-09 14:40:32.153, ended 2026-12-09 15:00:38.914, 1206.76s, ok, 0.15s after its scheduled start
+15:01:04 | browser B7 | Server timing of session MRGSOLVE_VALIDATION_MK_S33: 1 run(s), 1206.76s from first start to last end, on AWSAGXNVAL004F (pid 3552914)
+15:01:05 | browser B6 | Run summary mrgsolve_run_summary_PID_3551886_20261209_041028.csv read in session MRGSOLVE_VALIDATION_MK_S28
+15:01:05 | browser B6 | This browser is done - waiting for the other browsers to finish before cleanup
+15:01:06 | browser B5 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S24: started 2026-12-09 14:40:23.170, ended 2026-12-09 15:00:33.027, 1209.86s, ok, 0.17s after its scheduled start
+15:01:06 | browser B5 | Server timing of session MRGSOLVE_VALIDATION_MK_S24: 1 run(s), 1209.86s from first start to last end, on AWSAGXNVAL004F (pid 3551047)
+15:01:06 | browser B7 | Run summary mrgsolve_run_summary_PID_3552914_20261209_041033.csv read in session MRGSOLVE_VALIDATION_MK_S33
+15:01:07 | browser B5 | Run summary mrgsolve_run_summary_PID_3551047_20261209_041024.csv read in session MRGSOLVE_VALIDATION_MK_S24
+15:01:07 | browser B5 | This browser is done - waiting for the other browsers to finish before cleanup
+15:01:08 | browser B7 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S34: started 2026-12-09 14:40:33.154, ended 2026-12-09 15:00:37.959, 1204.81s, ok, 0.15s after its scheduled start
+15:01:08 | browser B7 | Server timing of session MRGSOLVE_VALIDATION_MK_S34: 1 run(s), 1204.81s from first start to last end, on AWSAGXNVAL004F (pid 3553470)
+15:01:10 | browser B7 | Run summary mrgsolve_run_summary_PID_3553470_20261209_041035.csv read in session MRGSOLVE_VALIDATION_MK_S34
+15:01:13 | browser B7 | R script run_mrgsolve.R (run 1) in session MRGSOLVE_VALIDATION_MK_S35: started 2026-12-09 14:40:34.034, ended 2026-12-09 15:00:44.632, 1210.60s, ok, 0.03s after its scheduled start
+15:01:13 | browser B7 | Server timing of session MRGSOLVE_VALIDATION_MK_S35: 1 run(s), 1210.60s from first start to last end, on AWSAGXNVAL004F (pid 3553974)
+15:01:14 | browser B7 | Run summary mrgsolve_run_summary_PID_3553974_20261209_041035.csv read in session MRGSOLVE_VALIDATION_MK_S35
+15:01:14 | browser B7 | This browser is done - waiting for the other browsers to finish before cleanup
+15:01:14 | browser B6 | Closed 5 session tab(s)
+15:01:14 | browser B3 | Closed 5 session tab(s)
+15:01:15 | browser B1 | Closed 5 session tab(s)
+15:01:15 | browser B5 | Closed 5 session tab(s)
+15:01:15 | browser B1 | Waiting for the other 6 browser(s) to close before the cleanup
+15:01:15 | browser B2 | Closed 5 session tab(s)
+15:01:15 | browser B7 | Closed 5 session tab(s)
+15:01:15 | browser B4 | Closed 5 session tab(s)
+15:01:16 | browser B3 | Browser B3 closed
+15:01:17 | browser B2 | Browser B2 closed
+15:01:17 | browser B6 | Browser B6 closed
+15:01:17 | browser B5 | Browser B5 closed
+15:01:17 | browser B7 | Browser B7 closed
+15:01:17 | browser B4 | Browser B4 closed
+15:01:17 | browser B1 | Cleanup from one browser: quitting the 35 session(s) of this test, 25 at a time
+15:01:50 | browser B1 | Cleanup: quit 35 RStudio session(s) created by this test
+15:01:50 | browser B1 | Browser B1 closed
+15:02:01 | Logging in to Posit Workbench as mkuma289
+15:02:07 | Login successful: mkuma289 is signed in to Posit Workbench

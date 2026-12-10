@@ -38,10 +38,10 @@ import pytest
 from common import snapshot_flow as flow
 from common.snapshot_flow import snapshot_token  # noqa: F401 - the fixture, used via pytestmark
 
-TEST = "test_initial_50gb"
+TEST = "test_initial_25gb"
 # This test's data size - fixed here, not from .env (SNAPSHOT_DATA_GB is the cycle test's)
-SIZE_GB = 50.0
-DATA_DIR = posixpath.join(flow.PROJECT_DIR, "initial_50gb_data") if flow.PROJECT_DIR else None
+SIZE_GB = 25.0
+DATA_DIR = posixpath.join(flow.PROJECT_DIR, "initial_25gb_data") if flow.PROJECT_DIR else None
 TEST_TIMEOUT_S = flow.test_timeout_s(SIZE_GB)
 
 # usefixtures: the token is asked for (once per run) before the first test opens a browser

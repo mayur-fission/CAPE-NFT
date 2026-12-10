@@ -1,0 +1,12 @@
+{
+  "label": "mrgsolve_new_staggered_35_sessions_7_browsers_U1_MK_20261209-151812",
+  "sessions": 35,
+  "browsers": 7,
+  "runs": 35,
+  "ok": 35,
+  "failed": 0,
+  "wall_clock_s": 1243.8,
+  "min_s": 1203.99,
+  "avg_s": 1208.74,
+  "max_s": 1214.04
+}

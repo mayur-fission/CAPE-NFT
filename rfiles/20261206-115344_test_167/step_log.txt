@@ -1,0 +1,28 @@
+11:53:46 | Starting MRGSOLVE_VALIDATION_20261206-115345: R script run_mrgsolve.R in 1 session(s) over 1 browser(s), as user 1
+11:53:48 | browser B1 | Browser B1 started (chromium)
+11:53:52 | browser B1 | Logging in to Posit Workbench as mkuma289
+11:53:56 | browser B1 | Login successful: mkuma289 is signed in to Posit Workbench
+11:54:04 | browser B1 | No leftover sessions from an earlier run to quit
+11:54:06 | browser B1 | Creating RStudio session SESSION_TEST_167 (1 of 1)
+11:54:23 | browser B1 | RStudio session SESSION_TEST_167 created successfully: IDE opened in 7.20s, console ready 1.82s later
+11:54:25 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009 in session SESSION_TEST_167
+11:54:27 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_20261206-115345 in session SESSION_TEST_167 (the script's output goes here)
+11:54:35 | browser B1 | Working directory set to /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_20261206-115345 in session SESSION_TEST_167 with setwd() in the console
+11:54:37 | browser B1 | getwd() confirms the working directory /cape/CAPE_2026_12_0009/MRGSOLVE_VALIDATION_20261206-115345 in session SESSION_TEST_167
+11:54:39 | browser B1 | install.packages(c("mrgsolve", "dplyr", "ggplot2")) typed in session SESSION_TEST_167
+11:54:50 | browser B1 | install.packages(c("mrgsolve", "dplyr", "ggplot2")) finished in session SESSION_TEST_167 after 10s
+11:54:52 | browser B1 | library(mrgsolve) loaded without errors in session SESSION_TEST_167 (1.0s)
+11:54:53 | browser B1 | library(dplyr) loaded without errors in session SESSION_TEST_167 (0.5s)
+11:54:54 | browser B1 | library(ggplot2) loaded without errors in session SESSION_TEST_167 (1.0s)
+11:54:58 | browser B1 | run_mrgsolve.R opened in the editor in session SESSION_TEST_167: if (elapsed_sec >= TARGET_SECONDS) {
+11:55:00 | browser B1 | 1 of 1 session(s) ready in this browser - waiting for the other browsers
+11:55:00 | browser B1 | All browsers are ready - starting the R script run_mrgsolve.R in every session
+11:55:06 | browser B1 | R script run_mrgsolve.R started execution in session SESSION_TEST_167
+11:55:08 | browser B1 | R script run_mrgsolve.R started successfully in session SESSION_TEST_167 (start banner after 1.7s) - screenshot script_started_SESSION_TEST_167.png
+12:15:09 | browser B1 | R script run_mrgsolve.R finished execution in session SESSION_TEST_167 in 1202.94s
+12:15:14 | browser B1 | Run summary mrgsolve_run_summary_PID_1186580_20261206_012506.csv read in session SESSION_TEST_167
+12:15:14 | browser B1 | This browser is done - waiting for the other browsers to finish before cleanup
+12:15:14 | browser B1 | Closed 1 session tab(s)
+12:15:14 | browser B1 | Cleanup from one browser: quitting the 1 session(s) of this test, 25 at a time
+12:15:30 | browser B1 | Cleanup: quit 1 RStudio session(s) created by this test
+12:15:30 | browser B1 | Browser B1 closed

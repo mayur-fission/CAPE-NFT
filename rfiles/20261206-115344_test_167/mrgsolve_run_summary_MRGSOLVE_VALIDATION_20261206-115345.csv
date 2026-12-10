@@ -1,0 +1,3 @@
+Session Name,Run Id,Iterations,Sims Per Iterations,Total Simulations,Mean Iteration Time,Mean Simulation Time,Min,Max,Simulations/minute,Subject sims/second
+SESSION_TEST_167,PID_1186580_20261206_012506,130,3,390,9.24,2.64,9.09,9.94,19.47,3244.69
+Average,,130.00,3.00,390.00,9.24,2.64,9.09,9.94,19.47,3244.69

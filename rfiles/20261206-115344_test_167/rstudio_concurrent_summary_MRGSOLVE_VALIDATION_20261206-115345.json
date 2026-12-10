@@ -1,0 +1,12 @@
+{
+  "label": "MRGSOLVE_VALIDATION_20261206-115345",
+  "sessions": 1,
+  "browsers": 1,
+  "runs": 1,
+  "ok": 1,
+  "failed": 0,
+  "wall_clock_s": 1202.94,
+  "min_s": 1202.94,
+  "avg_s": 1202.94,
+  "max_s": 1202.94
+}

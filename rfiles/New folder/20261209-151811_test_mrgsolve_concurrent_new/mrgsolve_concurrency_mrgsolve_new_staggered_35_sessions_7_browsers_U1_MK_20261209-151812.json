@@ -1,0 +1,39 @@
+{
+  "runs": 35,
+  "sessions": 35,
+  "ok": 35,
+  "failed": 0,
+  "peak_concurrent": 35,
+  "peak_at": "2026-12-09 15:25:34.151",
+  "all_overlap_s": 1172.63,
+  "start_spread_s": 34.0,
+  "first_start": "2026-12-09 15:25:00.153",
+  "last_start": "2026-12-09 15:25:34.151",
+  "first_end": "2026-12-09 15:45:06.781",
+  "last_end": "2026-12-09 15:45:43.951",
+  "wall_clock_s": 1243.8,
+  "min_s": 1203.99,
+  "avg_s": 1208.74,
+  "max_s": 1214.04,
+  "sessions_per_host": {
+    "AWSAGXNVAL004F": 35
+  },
+  "median_start_gap_s": 1.0,
+  "max_start_gap_s": 1.17,
+  "scheduled_sessions": 35,
+  "max_start_delay_s": 0.2,
+  "avg_start_delay_s": 0.11,
+  "mode": "staggered",
+  "start_interval_s": 1.0,
+  "iterations_per_session": 1,
+  "think_time_s": 0.0,
+  "idle": {
+    "sessions": 35,
+    "max_uptime_at_submit_s": 273.1,
+    "idle_warn_s": 600.0,
+    "over_idle_warn": [],
+    "restarted": [
+      "MRGSOLVE_VALIDATION_MK_S2"
+    ]
+  }
+}
