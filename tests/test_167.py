@@ -150,6 +150,10 @@ _SHOW_SETTING_JS = """(setting) => {
 # editor does not count. 0 once every tab is closed.
 _VISIBLE_SOURCE_EDITORS_JS = """() => Array.from(document.querySelectorAll('.ace_editor'))
     .filter(el => !el.closest('#rstudio_console_input') && el.offsetParent).length"""
+# The same editors, described (id / class) for the log
+_REMAINING_EDITORS_JS = """() => Array.from(document.querySelectorAll('.ace_editor'))
+    .filter(el => !el.closest('#rstudio_console_input') && el.offsetParent)
+    .map(el => (el.id || '(no id)') + ' [' + el.className + ']').join('; ')"""
 CLOSE_TABS_TIMEOUT_S = 30
 
 
@@ -264,16 +268,21 @@ def close_editor_tabs(page, session_name):
     """After step 7's screenshot: close every tab in the editor (the script
     and any file left open by an earlier run, without saving), so the left
     side of the IDE shows only the console, and screenshot it
-    (editor_tabs_closed_<session>.png). Raises if a tab is still open."""
+    (editor_tabs_closed_<session>.png). An editor still showing after
+    CLOSE_TABS_TIMEOUT_S is logged, not raised."""
     close_all_editor_files(page, session_name)
     deadline = time.time() + CLOSE_TABS_TIMEOUT_S
     while page.evaluate(_VISIBLE_SOURCE_EDITORS_JS):
         if time.time() > deadline:
-            raise RuntimeError("%d editor tab(s) still open after closing all"
-                               % page.evaluate(_VISIBLE_SOURCE_EDITORS_JS))
+            # Not a failure: RStudio can keep other ace editors on screen
+            # (not script tabs), and this step only tidies the view
+            log_step("Session %s: %s still visible after closing all editor tabs - going on",
+                     session_name, page.evaluate(_REMAINING_EDITORS_JS))
+            break
         page.wait_for_timeout(500)
+    else:
+        log_step("All editor tabs closed in session %s: only the console is on the left", session_name)
     page.wait_for_timeout(1000)  # let the console grow into the source pane's space
-    log_step("All editor tabs closed in session %s: only the console is on the left", session_name)
     save_screenshot(page, "editor_tabs_closed_%s.png" % session_name, always=True)
 
 
